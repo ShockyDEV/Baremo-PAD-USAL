@@ -1,0 +1,10 @@
+.plazas_cache.json
+cache/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+docker-compose.yml
+*.md

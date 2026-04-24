@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "fuente": "Secretaría General USAL · Concursos PDI",
+    "actualizado": "2026-04-15",
+    "nota": "Última convocatoria conocida por área. Actualizar manualmente al publicarse nuevas plazas."
+  },
+  "ramas": [
+    {
+      "id": "artes",
+      "nombre": "Artes y Humanidades",
+      "areas": [
+        { "id": "did-musica",      "nombre": "Didáctica de la Expresión Musical",           "plaza": { "ref": "DB0928", "fecha": "2024-03", "estado": "resuelta" } },
+        { "id": "hist-arte",       "nombre": "Historia del Arte",                            "plaza": { "ref": "DB1012", "fecha": "2024-07", "estado": "resuelta" } },
+        { "id": "filologia-esp",   "nombre": "Lengua Española",                              "plaza": { "ref": "DB1104", "fecha": "2025-02", "estado": "resuelta" } },
+        { "id": "filologia-ing",   "nombre": "Filología Inglesa",                            "plaza": { "ref": "DB1156", "fecha": "2025-09", "estado": "en curso" } },
+        { "id": "filosofia",       "nombre": "Filosofía",                                    "plaza": { "ref": "DB0871", "fecha": "2023-11", "estado": "resuelta" } },
+        { "id": "hist-moderna",    "nombre": "Historia Moderna",                             "plaza": null },
+        { "id": "musicologia",     "nombre": "Música",                                       "plaza": { "ref": "DB1088", "fecha": "2024-11", "estado": "resuelta" } },
+        { "id": "trad-interp",     "nombre": "Traducción e Interpretación",                  "plaza": { "ref": "DB1201", "fecha": "2026-01", "estado": "en curso" } }
+      ]
+    },
+    {
+      "id": "ciencias",
+      "nombre": "Ciencias",
+      "areas": [
+        { "id": "bio-celular",     "nombre": "Biología Celular",                             "plaza": { "ref": "DB1023", "fecha": "2024-10", "estado": "resuelta" } },
+        { "id": "bioquimica",      "nombre": "Bioquímica y Biología Molecular",              "plaza": { "ref": "DB1142", "fecha": "2025-05", "estado": "resuelta" } },
+        { "id": "quimica-org",     "nombre": "Química Orgánica",                             "plaza": { "ref": "DB1178", "fecha": "2025-11", "estado": "en curso" } },
+        { "id": "quimica-fis",     "nombre": "Química Física",                               "plaza": null },
+        { "id": "fisica-teorica",  "nombre": "Física Teórica",                               "plaza": { "ref": "DB0954", "fecha": "2024-05", "estado": "resuelta" } },
+        { "id": "matematicas",     "nombre": "Álgebra",                                      "plaza": { "ref": "DB1067", "fecha": "2024-09", "estado": "resuelta" } },
+        { "id": "geologia",        "nombre": "Geodinámica Externa",                          "plaza": { "ref": "DB1190", "fecha": "2025-12", "estado": "en curso" } },
+        { "id": "estadistica",     "nombre": "Estadística e Investigación Operativa",        "plaza": { "ref": "DB1009", "fecha": "2024-06", "estado": "resuelta" } }
+      ]
+    },
+    {
+      "id": "salud",
+      "nombre": "Ciencias de la Salud",
+      "areas": [
+        { "id": "med-interna",     "nombre": "Medicina",                                     "plaza": { "ref": "DB1130", "fecha": "2025-04", "estado": "resuelta" } },
+        { "id": "farmacologia",    "nombre": "Farmacología",                                 "plaza": { "ref": "DB1045", "fecha": "2024-08", "estado": "resuelta" } },
+        { "id": "enfermeria",      "nombre": "Enfermería",                                   "plaza": { "ref": "DB1166", "fecha": "2025-10", "estado": "resuelta" } },
+        { "id": "psicologia",      "nombre": "Psicología Evolutiva y de la Educación",       "plaza": { "ref": "DB1215", "fecha": "2026-02", "estado": "en curso" } },
+        { "id": "odontologia",     "nombre": "Estomatología",                                "plaza": { "ref": "DB0982", "fecha": "2024-04", "estado": "resuelta" } },
+        { "id": "fisioterapia",    "nombre": "Fisioterapia",                                 "plaza": null }
+      ]
+    },
+    {
+      "id": "sociales",
+      "nombre": "Ciencias Sociales y Jurídicas",
+      "areas": [
+        { "id": "derecho-civil",   "nombre": "Derecho Civil",                                "plaza": { "ref": "DB1098", "fecha": "2024-12", "estado": "resuelta" } },
+        { "id": "derecho-adm",     "nombre": "Derecho Administrativo",                       "plaza": { "ref": "DB1184", "fecha": "2025-11", "estado": "en curso" } },
+        { "id": "economia",        "nombre": "Economía Aplicada",                            "plaza": { "ref": "DB1052", "fecha": "2024-09", "estado": "resuelta" } },
+        { "id": "empresa",         "nombre": "Organización de Empresas",                     "plaza": { "ref": "DB1121", "fecha": "2025-03", "estado": "resuelta" } },
+        { "id": "sociologia",      "nombre": "Sociología",                                   "plaza": { "ref": "DB0917", "fecha": "2024-02", "estado": "resuelta" } },
+        { "id": "did-cc-sociales", "nombre": "Didáctica de las Ciencias Sociales",           "plaza": { "ref": "DB1173", "fecha": "2025-10", "estado": "resuelta" } },
+        { "id": "comunicacion",    "nombre": "Periodismo",                                   "plaza": null },
+        { "id": "ed-fisica",       "nombre": "Educación Física y Deportiva",                 "plaza": { "ref": "DB1208", "fecha": "2026-01", "estado": "en curso" } }
+      ]
+    },
+    {
+      "id": "ingenieria",
+      "nombre": "Ingeniería y Arquitectura",
+      "areas": [
+        { "id": "ing-informatica", "nombre": "Lenguajes y Sistemas Informáticos",            "plaza": { "ref": "DB1149", "fecha": "2025-06", "estado": "resuelta" } },
+        { "id": "ing-tel",         "nombre": "Ingeniería Telemática",                        "plaza": { "ref": "DB1076", "fecha": "2024-10", "estado": "resuelta" } },
+        { "id": "cc-computacion",  "nombre": "Ciencia de la Computación e Inteligencia Artificial", "plaza": { "ref": "DB1197", "fecha": "2026-01", "estado": "en curso" } },
+        { "id": "ing-mecanica",    "nombre": "Ingeniería Mecánica",                          "plaza": { "ref": "DB1034", "fecha": "2024-07", "estado": "resuelta" } },
+        { "id": "ing-electrica",   "nombre": "Ingeniería Eléctrica",                         "plaza": null }
+      ]
+    }
+  ],
+  "criterios_publicaciones": {
+    "artes": "En Humanidades, las comisiones USAL suelen usar SPI (Scholarly Publishers Indicators) para editoriales, MIAR, CIRC, ERIH+ y sellos FECYT. La clasificación A/B/C/D la determina la comisión de cada plaza.",
+    "ciencias": "En Ciencias, las comisiones suelen aplicar JCR (Q1–Q4) y Scopus (SJR/Q). Los artículos en Q1 suelen considerarse Categoría A, pero la asignación final la decide la comisión.",
+    "salud": "En Ciencias de la Salud, se aplica JCR y Scopus (SJR). Los artículos en revistas Q1 con factor de impacto alto suelen corresponder a Categoría A.",
+    "sociales": "En Ciencias Sociales y Jurídicas, se combinan JCR, Scopus, SPI, DICE/Latindex y ERIH+ según subárea. Derecho usa también SPI y sellos de calidad editorial.",
+    "ingenieria": "En Ingeniería y Arquitectura, se usa JCR, Scopus y actas de congresos indexados (CORE, GII-GRIN-SCIE). Las actas de congresos A/A* se equiparan habitualmente a Categoría A."
+  }
+}

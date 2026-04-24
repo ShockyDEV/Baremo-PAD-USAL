@@ -1,0 +1,18 @@
+services:
+  baremo:
+    build: .
+    image: baremo-pad:latest
+    container_name: baremo-pad
+    restart: unless-stopped
+    # Bind to loopback only — Apache in front does TLS + the public port.
+    # For local dev swap to "8000:8000" so you can hit it directly.
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - baremo-cache:/app/cache
+    environment:
+      - PORT=8000
+      - BAREMO_CACHE_DIR=/app/cache
+
+volumes:
+  baremo-cache:
