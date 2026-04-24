@@ -341,53 +341,90 @@ def extract_plazas_from_bocyl(url: str, convocatoria_ref: str, fecha: str) -> li
     return plazas
 
 
-def scrape_rama_departamento_map() -> dict:
-    """Return {departamento_name: rama_name} from usal.es/dptos-orden-ramas.
+def scrape_departamento_areas() -> dict:
+    """Scrape each /departamento-* page and extract its official list of
+    áreas de conocimiento. Returns {dept_name: {"url": str, "areas": [str]}}.
 
-    The page lists departments as <li> entries grouped by rama headings.
-    We follow a simple state machine: walk the HTML, update the current rama
-    when we see a known rama heading, and attach any department <li> to it.
+    This is the authoritative source for "what áreas exist" — the BOCYL only
+    tells us what's currently being called for; the dept page lists everything.
     """
     page = _fetch(USAL_RAMAS_URL)
     page = html.unescape(page)
-    rama_names = [
-        "Artes y Humanidades", "Arte y Humanidades",
-        "Ciencias de la Salud",
-        "Ciencias Sociales y Jurídicas",
-        "Ingeniería y Arquitectura",
-        "Ciencias",  # last — is a substring of the others
+    links = re.findall(
+        r'href="(/departamento-[a-z0-9\-]+)"[^>]*>\s*([^<]+)</a>',
+        page, re.IGNORECASE,
+    )
+    # Deduplicate (some deps have multiple links on the page)
+    seen: set[str] = set()
+    unique: list[tuple[str, str]] = []
+    for href, name in links:
+        if href not in seen:
+            seen.add(href)
+            unique.append((href, name.strip()))
+
+    result: dict[str, dict] = {}
+    area_block_re = re.compile(
+        r"Áreas de conocimiento\s*</h\d+>\s*<div[^>]*>\s*<ul>(.*?)</ul>",
+        re.IGNORECASE | re.DOTALL,
+    )
+    li_re = re.compile(r"<li[^>]*>\s*([^<]+?)\s*</li>", re.IGNORECASE)
+
+    for href, dept_name in unique:
+        url = "https://usal.es" + href
+        try:
+            dept_html = _fetch(url)
+        except Exception as e:
+            result[dept_name] = {"url": url, "areas": [], "error": str(e)}
+            continue
+        dept_html = html.unescape(dept_html)
+        m = area_block_re.search(dept_html)
+        areas = [li.group(1).strip() for li in li_re.finditer(m.group(1))] if m else []
+        result[dept_name] = {"url": url, "areas": areas}
+    return result
+
+
+def scrape_rama_departamento_map() -> dict:
+    """Return {departamento_name: rama_slug} from usal.es/dptos-orden-ramas.
+
+    Robust version: walks the HTML tracking the "current rama" whenever we
+    hit a rama heading, and every <a href="/departamento-..."> link found
+    after that heading is attributed to it. Immune to short names (Cirugía!)
+    and ordering quirks.
+    """
+    page = _fetch(USAL_RAMAS_URL)
+    page = html.unescape(page)
+    rama_patterns = [
+        ("artes", ["Artes y Humanidades", "Arte y Humanidades"]),
+        ("salud", ["Ciencias de la Salud"]),
+        ("sociales", ["Ciencias Sociales y Jurídicas"]),
+        ("ingenieria", ["Ingeniería y Arquitectura"]),
+        ("ciencias", ["Ciencias"]),  # last — substring of the others
     ]
-    # Normalise rama aliases to canonical slugs matching our existing JSON
-    rama_slug = {
-        "artes y humanidades": "artes", "arte y humanidades": "artes",
-        "ciencias": "ciencias",
-        "ciencias de la salud": "salud",
-        "ciencias sociales y jurídicas": "sociales",
-        "ingeniería y arquitectura": "ingenieria",
-    }
     rama_display = {
         "artes": "Artes y Humanidades", "ciencias": "Ciencias",
         "salud": "Ciencias de la Salud",
         "sociales": "Ciencias Sociales y Jurídicas",
         "ingenieria": "Ingeniería y Arquitectura",
     }
-    # Walk tokens in order: either a rama heading or a <li>...</li>
+    alternation = "|".join(re.escape(n) for _, names in rama_patterns for n in names)
+    # Each token is either a rama heading or a departamento link.
+    tok_re = re.compile(
+        r"(?P<rama>" + alternation + r")"
+        r"|<a[^>]+href=\"/departamento-[a-z0-9\-]+\"[^>]*>\s*(?P<name>[^<]+)</a>",
+        re.IGNORECASE,
+    )
     out: dict[str, str] = {}
     current: str | None = None
-    tok_re = re.compile(
-        r"(?P<rama>" + "|".join(re.escape(n) for n in rama_names) + r")"
-        r"|<li[^>]*>(?P<li>.*?)</li>",
-        re.IGNORECASE | re.DOTALL,
-    )
     for m in tok_re.finditer(page):
         if m.group("rama"):
-            key = m.group("rama").lower()
-            current = rama_slug.get(key, current)
-        elif m.group("li") and current:
-            txt = _strip_tags(m.group("li"))
-            # Filter out nav items — dept names usually have 3+ words or accents
-            if len(txt) >= 8 and not txt.startswith(("▸", "»")) and "/" not in txt[:3]:
-                out[txt] = current
+            label = m.group("rama").lower()
+            for slug, names in rama_patterns:
+                if any(label == n.lower() for n in names):
+                    current = slug
+                    break
+        elif m.group("name") and current:
+            name = m.group("name").strip()
+            out[name] = current
     return {"map": out, "rama_display": rama_display}
 
 
@@ -397,29 +434,80 @@ def _norm_name(s: str) -> str:
     return re.sub(r"[^a-z0-9 ]+", " ", s.lower()).strip()
 
 
+def _fold_name(s: str) -> str:
+    """Stronger normalization that also collapses all whitespace and punctuation.
+    Used to detect PDF-extraction artifacts like "Molecu lar" -> "Molecular"
+    or "Historia del Arte. Bellas Artes" vs "Historia del Arte / Bellas Artes".
+    """
+    import unicodedata
+    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
 def build_catalog_from_bocyl() -> dict:
     """Discover the full áreas catalog from BOCYL PAD PDFs + rama/dept mapping.
 
-    Returns a structure compatible with the frontend's expected plazas.json:
-      { ramas: [ { id, nombre, areas: [ { id, nombre, plaza:{ref,fecha,estado} } ] } ] }
+    Strategy:
+      1. Start with the canonical department list from usal.es/dptos-orden-ramas
+         (~56 departments across 5 ramas). Every one of them appears in the
+         catalog, even if it has no open PAD call right now.
+      2. Parse every open BOCYL PDF for PAD plazas (G###/DB####, área, departamento).
+      3. Fuzzy-match each BOCYL department against the canonical list using a
+         fold that strips whitespace/punctuation/accents — collapses the common
+         pypdf artifacts like "Molecu lar", "Mo derna", "Históri a".
+      4. Attach each discovered area to its canonical department. Departments
+         that BOCYL mentions but the canonical list doesn't go into a
+         "no-oficial" bucket in the same rama (fallback by substring guess).
     """
     live = _cached("live", CACHE_TTL, scrape_open_positions)
     dept_map_data = _cached("rama_map", CACHE_TTL, scrape_rama_departamento_map)
     dept_to_rama: dict[str, str] = dept_map_data["map"]
     rama_display: dict[str, str] = dept_map_data["rama_display"]
+    dept_areas = _cached("dept_areas", CACHE_TTL, scrape_departamento_areas)
 
-    # Fuzzy lookup from dept name to rama slug
-    dept_norm = {_norm_name(k): v for k, v in dept_to_rama.items()}
+    # Canonical lookups keyed by fold (stripped of whitespace/punctuation/accents)
+    # so PDF extraction artefacts still match ("Molecu lar" == "molecular").
+    canonical_dept_by_fold: dict[str, tuple[str, str]] = {
+        _fold_name(name): (name, rama) for name, rama in dept_to_rama.items()
+    }
 
-    def guess_rama(dept: str) -> str:
-        key = _norm_name(dept)
-        if key in dept_norm:
-            return dept_norm[key]
-        # Substring fallback (useful when BOCYL shortens "Historia Medieval, Moderna..." etc.)
-        for k, v in dept_norm.items():
-            if k in key or key in k:
-                return v
-        return "sociales"  # sensible default bucket for unknowns
+    # Secondary index by unordered set of significant words, to catch cases
+    # where BOCYL writes the same name with a different word order, e.g.
+    # "Biología Animal, Parasitología, Ecología, Edafología…" vs
+    # "Biología Animal, Ecología, Parasitología, Edafología…".
+    def _word_set(s: str) -> frozenset[str]:
+        import unicodedata
+        s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode("ascii")
+        return frozenset(w for w in re.split(r"[^a-z0-9]+", s.lower()) if len(w) >= 4)
+
+    canonical_dept_by_wordset: dict[frozenset[str], tuple[str, str]] = {
+        _word_set(name): (name, rama) for name, rama in dept_to_rama.items()
+    }
+
+    def reconcile_dept(bocyl_dept: str) -> tuple[str, str, bool]:
+        """Return (canonical_name, rama_slug, is_official)."""
+        fold = _fold_name(bocyl_dept)
+        if fold in canonical_dept_by_fold:
+            name, rama = canonical_dept_by_fold[fold]
+            return name, rama, True
+        # Substring match either way (handles "Historia del Arte / Bellas Artes"
+        # vs "Historia del Arte Bellas Artes" after fold, or shorter BOCYL forms).
+        for cf, (name, rama) in canonical_dept_by_fold.items():
+            if cf and (cf in fold or fold in cf):
+                return name, rama, True
+        # Same set of significant words, any order — catches permutations.
+        bws = _word_set(bocyl_dept)
+        if bws:
+            hit = canonical_dept_by_wordset.get(bws)
+            if hit:
+                return hit[0], hit[1], True
+            # Near-match: 90%+ of words in common (handles a dropped word)
+            for cws, (name, rama) in canonical_dept_by_wordset.items():
+                if not cws: continue
+                overlap = len(bws & cws)
+                if overlap >= max(3, int(0.8 * max(len(bws), len(cws)))):
+                    return name, rama, True
+        return bocyl_dept, "sociales", False  # fallback bucket for genuine unknowns
 
     # Aggregate every plaza from every live BOCYL PDF
     all_plazas: list[dict] = []
@@ -428,30 +516,115 @@ def build_catalog_from_bocyl() -> dict:
             continue
         all_plazas.extend(extract_plazas_from_bocyl(p["bocyl"], p["ref"], p["fecha"] or ""))
 
-    # Group: rama_slug → { dept_name → { area_name → newest plaza } }
-    catalog: dict[str, dict[str, dict[str, dict]]] = {}
+    # Group by (rama_slug, canonical_dept_name) → { area_name → newest plaza }
+    areas_by_dept: dict[tuple[str, str], dict[str, dict]] = {}
+    unofficial_depts: set[tuple[str, str]] = set()
     for p in all_plazas:
-        rama = guess_rama(p["departamento"])
-        rama_bucket = catalog.setdefault(rama, {})
-        dept_bucket = rama_bucket.setdefault(p["departamento"], {})
-        existing = dept_bucket.get(p["area"])
-        # Keep the newest convocatoria per area
+        canonical, rama, official = reconcile_dept(p["departamento"])
+        key = (rama, canonical)
+        bucket = areas_by_dept.setdefault(key, {})
+        existing = bucket.get(p["area"])
         if not existing or (p["fecha"] or "") > (existing.get("fecha") or ""):
-            dept_bucket[p["area"]] = p
+            bucket[p["area"]] = p
+        if not official:
+            unofficial_depts.add(key)
 
     def _slug(s: str, maxlen: int = 48) -> str:
         return _norm_name(s).replace(" ", "-")[:maxlen] or "x"
 
     ramas_out = []
     for rama_slug in ["artes", "ciencias", "salud", "sociales", "ingenieria"]:
-        depts = catalog.get(rama_slug, {})
-        if not depts:
-            continue
+        # All canonical departments in this rama, even those with no open plaza.
+        canonical_in_rama = sorted(
+            [name for name, r in dept_to_rama.items() if r == rama_slug]
+        )
         depts_out = []
-        for dept_name, areas_map in sorted(depts.items()):
+        for dept_name in canonical_in_rama:
+            # Authoritative area list from the department's USAL page.
+            official_areas = dept_areas.get(dept_name, {}).get("areas", [])
+            official_by_fold = {_fold_name(a): a for a in official_areas if a}
+            official_by_wordset = {}
+            for a in official_areas:
+                bws = frozenset(w for w in re.split(r"[^a-z0-9]+", _norm_name(a)) if len(w) >= 4)
+                if bws: official_by_wordset[bws] = a
+            # BOCYL-discovered plazas for this dept (by area name).
+            bocyl_map = areas_by_dept.get((rama_slug, dept_name), {})
+            # Reconcile each BOCYL area name to the official one when possible.
+            reconciled: dict[str, dict] = {}
+            for area_name, plaza in bocyl_map.items():
+                fold = _fold_name(area_name)
+                target = official_by_fold.get(fold)
+                if not target:
+                    for cf, off_name in official_by_fold.items():
+                        if cf and (cf in fold or fold in cf):
+                            target = off_name; break
+                if not target:
+                    bws = frozenset(w for w in re.split(r"[^a-z0-9]+", _norm_name(area_name)) if len(w) >= 4)
+                    target = official_by_wordset.get(bws)
+                reconciled[target or area_name] = plaza
+
             areas_out = []
-            for area_name, plaza in sorted(areas_map.items()):
+            # Emit EVERY official area — with or without an open plaza.
+            for area_name in official_areas:
+                plaza = reconciled.get(area_name)
                 areas_out.append({
+                    "id": _slug(area_name),
+                    "nombre": area_name,
+                    "plaza": (
+                        {
+                            "ref": plaza["db"],
+                            "fecha": plaza["fecha"],
+                            "estado": "en curso",
+                            "convocatoria": plaza["convocatoria"],
+                        }
+                        if plaza else None
+                    ),
+                })
+            # Append any BOCYL-discovered areas that didn't match the official list
+            # (possible new/obscure áreas USAL's dept page hasn't updated yet).
+            for area_name, plaza in sorted(bocyl_map.items()):
+                if area_name in reconciled: continue
+                matched = any(reconciled.get(a) is plaza for a in official_areas)
+                if matched: continue
+                if any(a["nombre"] == area_name for a in areas_out): continue
+                areas_out.append({
+                    "id": _slug(area_name),
+                    "nombre": area_name,
+                    "no_oficial": True,
+                    "plaza": {
+                        "ref": plaza["db"],
+                        "fecha": plaza["fecha"],
+                        "estado": "en curso",
+                        "convocatoria": plaza["convocatoria"],
+                    },
+                })
+            # If somehow we have nothing (dept page was empty and no BOCYL hit),
+            # add a placeholder so the user can still proceed.
+            if not areas_out:
+                areas_out.append({
+                    "id": _slug(dept_name),
+                    "nombre": "Sin áreas listadas",
+                    "placeholder": True,
+                    "plaza": None,
+                })
+            depts_out.append({
+                "id": _slug(dept_name),
+                "nombre": dept_name,
+                "oficial": True,
+                "url": dept_areas.get(dept_name, {}).get("url"),
+                "areas": areas_out,
+            })
+        # Non-official departments that fell into this rama (unrecognised by
+        # the canonical list but extracted from BOCYL).
+        for key in sorted(unofficial_depts):
+            r, dept_name = key
+            if r != rama_slug:
+                continue
+            if any(d["nombre"] == dept_name for d in depts_out):
+                continue
+            areas_map = areas_by_dept.get(key, {})
+            areas_out = [
+                {
                     "id": _slug(area_name),
                     "nombre": area_name,
                     "plaza": {
@@ -460,10 +633,13 @@ def build_catalog_from_bocyl() -> dict:
                         "estado": "en curso",
                         "convocatoria": plaza["convocatoria"],
                     },
-                })
+                }
+                for area_name, plaza in sorted(areas_map.items())
+            ]
             depts_out.append({
                 "id": _slug(dept_name),
                 "nombre": dept_name,
+                "oficial": False,
                 "areas": areas_out,
             })
         ramas_out.append({
@@ -472,14 +648,21 @@ def build_catalog_from_bocyl() -> dict:
             "departamentos": depts_out,
         })
 
+    areas_total = sum(sum(len(d["areas"]) for d in r["departamentos"]) for r in ramas_out)
+    depts_total = sum(len(r["departamentos"]) for r in ramas_out)
+    depts_with_plazas = sum(
+        sum(1 for d in r["departamentos"] if d["areas"]) for r in ramas_out
+    )
     return {
         "_meta": {
-            "fuente": "USAL · sincronización automática desde BOCYL (pypdf + regex)",
+            "fuente": "USAL · áreas oficiales por departamento + BOCYL (DB#### y fechas)",
             "actualizado": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "areas_total": sum(sum(len(d["areas"]) for d in r["departamentos"]) for r in ramas_out),
-            "departamentos_total": sum(len(r["departamentos"]) for r in ramas_out),
+            "areas_total": areas_total,
+            "departamentos_total": depts_total,
+            "departamentos_con_plaza_abierta": depts_with_plazas,
             "bocyl_plazas_total": len(all_plazas),
             "pdfs_procesados": len([p for p in live["positions"] if p.get("bocyl")]),
+            "departamentos_no_oficiales": sorted({n for _, n in unofficial_depts}),
         },
         "ramas": ramas_out,
     }
