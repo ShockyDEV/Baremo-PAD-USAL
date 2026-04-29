@@ -37,11 +37,95 @@ con sincronización automática del catálogo oficial de áreas desde el BOCYL.
 
 ## Demo
 
-<div align="center">
-  <img src="WEB%20BAREMO%20PLAZAS/uploads/pasted-1776979336277-0.png" alt="Captura del baremo PAD: Apartado V" width="640">
-  <br>
-  <sub><em>Apartado V — Actividad profesional, registro de un mérito con plantilla.</em></sub>
-</div>
+Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
+
+<details>
+<summary><b>1. Selección de área</b> — rama de conocimiento (cinco ramas, 174 áreas oficiales del BOCYL)</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/01-welcome.png" alt="Pantalla de bienvenida con selector de rama de conocimiento" width="900">
+
+<sub>Paso 1 del flujo. Cada tarjeta muestra el conteo real de departamentos y áreas que cuelgan de esa rama.</sub>
+
+</details>
+
+<details>
+<summary><b>2. Departamento + convocatorias en vivo</b> — listado filtrable y panel con las plazas PAD abiertas en USAL ahora mismo</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/02-departamento.png" alt="Selector de departamento con panel de convocatorias abiertas en USAL" width="900">
+
+<sub>El panel inferior trae las convocatorias <code>20XXDLDMD###</code> directamente del nodo oficial <code>usal.es/node/26003</code>, con fecha y enlace al BOCYL.</sub>
+
+</details>
+
+<details>
+<summary><b>3. Área de conocimiento</b> — paso final del selector, áreas del departamento elegido con estado de convocatoria</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/03-area.png" alt="Selector de área de conocimiento dentro del departamento Geología" width="900">
+
+<sub>Las áreas con convocatoria activa se marcan visualmente; las que no, llevan la etiqueta <code>SIN CONVOCATORIA RECIENTE</code>.</sub>
+
+</details>
+
+<details>
+<summary><b>4. Vista principal</b> — apartados I–VI con puntuación total y umbrales (Apto / Competitivo / Excelente / Máximo)</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/04-overview.png" alt="Vista principal de la app con puntuación total y umbrales" width="900">
+
+<sub>El sidebar derecho recalcula la puntuación total en directo y marca el umbral alcanzado. La distribución por apartado se muestra como barras al final.</sub>
+
+</details>
+
+<details>
+<summary><b>5. Méritos dentro de un subapartado</b> — cada entrada lleva descripción, notas, puntos y fecha relativa</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/05-meritos.png" alt="Listado de méritos dentro del subapartado 1.2 Contratos de investigación" width="900">
+
+<sub>Los méritos se reordenan, editan y borran con confirmación. La fecha relativa (<em>hace 1 min</em>) ayuda a auditar cuándo añadiste cada uno.</sub>
+
+</details>
+
+<details>
+<summary><b>6. Formulario con plantilla</b> — chips de presets con la puntuación oficial pre-rellenada</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/pasted-1776979336277-0.png" alt="Formulario de mérito con plantilla en Apartado V" width="700">
+
+<sub>Apartado V — Actividad profesional. Las plantillas (<em>Año máximo / Medio año</em>) inyectan puntuación y etiqueta correctas; el campo de descripción y las notas son libres.</sub>
+
+</details>
+
+<details>
+<summary><b>7. Modo oscuro</b> — tecla <code>D</code>, también con detección automática del sistema</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/06-dark.png" alt="Vista principal en modo oscuro" width="900">
+
+<sub>Tokens de color extraídos del manual de identidad corporativa USAL. Persiste en <code>localStorage</code>.</sub>
+
+</details>
+
+<details>
+<summary><b>8. Exportación</b> — JSON (importable), CSV (Excel), PDF (impresión con estilo dedicado)</summary>
+
+<br>
+
+<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/07-export.png" alt="Menú de exportación con opciones JSON, CSV y PDF" width="900">
+
+<sub>El JSON guarda el estado completo y se puede re-importar más tarde. El CSV abre directo en Excel; el PDF usa <code>window.print()</code> con CSS específico de impresión.</sub>
+
+</details>
 
 ---
 
