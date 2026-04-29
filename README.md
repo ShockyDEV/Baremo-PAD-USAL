@@ -1,59 +1,198 @@
-# Web de Baremación PAD · Universidad de Salamanca
+<div align="center">
 
-Calculadora de autoevaluación para el **Baremo de Profesor Ayudante Doctor (PAD)** de la
-Universidad de Salamanca, con sincronización automática del catálogo oficial de áreas
-desde el BOCYL.
+<img src="WEB%20BAREMO%20PLAZAS/assets/usal-horizontal.png" alt="Universidad de Salamanca" width="380">
 
-## Stack
+# Baremo PAD · Universidad de Salamanca
 
-- **Frontend:** HTML + CSS + JavaScript vanilla (sin build, sin dependencias JS).
-- **Backend:** servidor Python (stdlib + `pypdf`) que sirve los ficheros estáticos y
-  expone una API mínima de scraping para refrescar los datos oficiales.
-- **Despliegue:** Docker + Apache como reverse-proxy + certbot para HTTPS.
+**Calculadora de autoevaluación del Baremo de Profesor Ayudante Doctor (PAD)**
+con sincronización automática del catálogo oficial de áreas desde el BOCYL.
+
+![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
+![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
+![Apache](https://img.shields.io/badge/apache-reverse%20proxy-D22128?logo=apache&logoColor=white)
+![Baremo](https://img.shields.io/badge/baremo-mod.%2018--12--2025-9D1B33)
+![Status](https://img.shields.io/badge/status-en%20producci%C3%B3n-1F7A1F)
+![Offline](https://img.shields.io/badge/offline--first-yes-blueviolet)
+
+</div>
+
+---
+
+## Tabla de contenidos
+
+- [Demo](#demo)
+- [Arquitectura](#arquitectura)
+- [Inicio rápido](#inicio-rápido)
+- [Estructura del baremo](#estructura-del-baremo)
+- [API](#api)
+- [Atajos de teclado](#atajos-de-teclado)
+- [Configuración](#configuración)
+- [Despliegue en producción](#despliegue-en-producción)
+- [Cómo se descubre el catálogo](#cómo-se-descubre-el-catálogo)
+- [Privacidad](#privacidad)
+- [Aviso legal](#aviso-legal)
+
+---
+
+## Demo
+
+<div align="center">
+  <img src="WEB%20BAREMO%20PLAZAS/uploads/pasted-1776979336277-0.png" alt="Captura del baremo PAD: Apartado V" width="640">
+  <br>
+  <sub><em>Apartado V — Actividad profesional, registro de un mérito con plantilla.</em></sub>
+</div>
+
+---
 
 ## Arquitectura
 
+```mermaid
+flowchart LR
+    user([Navegador]) -- HTTPS --> apache[Apache · TLS]
+    apache -- 127.0.0.1:8000 --> docker[Docker container<br/>python:3.12-slim]
+    docker --> static[index.html<br/>app.js<br/>usal-tokens.css]
+    docker --> api{server.py<br/>API}
+    api -- semanal --> bocyl[(BOCYL<br/>PDFs)]
+    api -- semanal --> ramas[(usal.es<br/>dptos-orden-ramas)]
+    api -- semanal --> concursos[(usal.es<br/>node/26003)]
+    api --> cache[(.plazas_cache.json)]
 ```
-Browser  →  Apache (TLS)  →  Docker container (python server.py)
-                                    │
-                                    ├─ sirve HTML/JS/CSS
-                                    └─ API:
-                                       /api/plazas/catalog  — catálogo completo (semanal)
-                                       /api/plazas/live     — convocatorias abiertas
-                                       /api/plazas/match    — matching aproximado
-                                       /api/health
-```
 
-El catálogo de áreas se **descubre automáticamente** parseando los PDFs oficiales del
-BOCYL (cada PDF contiene `PLAZA: … Código: G###/DB#### · ÁREA: … · DEPARTAMENTO: …`).
-El agrupamiento `rama → departamento` viene de `usal.es/dptos-orden-ramas`. Nada
-hardcodeado, cero mantenimiento manual.
+Una sola imagen Docker (~150 MB): `python:3.12-slim` + `pypdf 5.1.0`. El frontend es estático
+y funciona offline; el backend solo se invoca para refrescar el catálogo y el listado de
+convocatorias abiertas. Apache delante hace TLS y reverse-proxy.
 
-Cache semanal en disco (`.plazas_cache.json`). PDFs cacheados un año (son inmutables).
+---
 
-## Desarrollo local
+## Inicio rápido
 
-Requiere Python 3.12+ y `pypdf`:
+<details>
+<summary><b>Desarrollo local</b> — un único proceso Python, sin dependencias JS</summary>
 
 ```bash
-pip install pypdf
+pip install pypdf==5.1.0
 cd "WEB BAREMO PLAZAS"
 python server.py 8000
-# abrir http://localhost:8000
+# http://localhost:8000
 ```
 
-## Despliegue (Docker + Apache)
+Comprueba que el servidor está vivo:
 
 ```bash
-# En la máquina local
-rsync -av --delete "WEB BAREMO PLAZAS/" user@servidor:/srv/baremo/
-
-# En el servidor
-cd /srv/baremo
-docker compose up -d --build
+curl http://localhost:8000/api/health
+# {"ok": true, "time": 1761735000.0}
 ```
 
-Apache vhost mínimo:
+</details>
+
+<details>
+<summary><b>Docker (modo producción local)</b></summary>
+
+```bash
+cd "WEB BAREMO PLAZAS"
+docker compose up -d --build
+docker compose logs -f baremo
+```
+
+El contenedor escucha solo en `127.0.0.1:8000` por defecto (Apache va delante con TLS).
+Para exponer el puerto directamente sin Apache, edita `docker-compose.yml` y cambia
+`"127.0.0.1:8000:8000"` por `"8000:8000"`.
+
+</details>
+
+<details>
+<summary><b>Sin servidor (offline puro)</b></summary>
+
+Abre `WEB BAREMO PLAZAS/index.html` directamente en el navegador. La app sigue funcionando
+con `plazas.json` empaquetado como fallback. Se pierde la actualización en vivo del catálogo
+y el panel de convocatorias abiertas, pero la calculadora del baremo es 100% operativa.
+
+</details>
+
+---
+
+## Estructura del baremo
+
+Modificación 18-12-2025 vigente. Total = **46 puntos**.
+
+| # | Apartado | Máx | Subapartados |
+|:---:|:----------|----:|:--------------|
+| **I** | Formación académica e investigadora | 13 | 1.1 Expediente · 1.2 Contratos predoc/postdoc |
+| **II** | Docencia | 11 | 2.1 Experiencia · 2.2 REA/MOOC · 2.3 Calidad · 2.4 Innovación · 2.5 Tutorización |
+| **III** | Investigación | 11 | 3.1 Proyectos · 3.2 Publicaciones · 3.3 Congresos · 3.4 Sexenios · 3.5 Estancias |
+| **IV** | Liderazgo | 1 | 4.1 Dirección · 4.2 Tesis · 4.3 Cargos · 4.4 Órganos · 4.5 Premios |
+| **V** | Actividad profesional | 2 | 5.1 Experiencia profesional fuera de la academia |
+| **VI** | Méritos preferentes | 8 | 6.1 PDI público previo · 6.3 Acreditación ANECA |
+
+> Cada subapartado trae plantillas pre-rellenadas con la puntuación oficial. La clasificación
+> A/B/C/D de publicaciones (3.2) la determina la comisión específica de cada plaza.
+
+---
+
+## API
+
+Todos los endpoints son `GET`, devuelven JSON, con `Cache-Control: no-store` y `Access-Control-Allow-Origin: *`.
+
+| Endpoint | Descripción | Cache |
+|:----------|:-------------|:-------|
+| `/api/plazas/catalog` | Catálogo completo (rama → departamento → área) construido desde BOCYL | 7 días |
+| `/api/plazas/live` | Convocatorias PAD abiertas (scraping `usal.es/node/26003`) | 7 días |
+| `/api/plazas/match` | Mezcla `live` + `plazas.json` por nombre de área (matching aproximado) | en memoria |
+| `/api/health` | `{ "ok": true, "time": <epoch> }` | — |
+
+Para forzar refresco saltándose la cache: `?force=1` (también acepta `?refresh=1` en `live`).
+
+```bash
+curl "http://localhost:8000/api/plazas/catalog?force=1" | jq '.ramas | length'
+```
+
+---
+
+## Atajos de teclado
+
+Funcionan en cualquier vista (excepto si estás escribiendo en un campo de texto).
+
+| Tecla | Acción |
+|:----:|:--------|
+| `B` | Cambiar área (volver al selector rama → departamento → área) |
+| `D` | Alternar tema claro / oscuro |
+| `S` | Compartir enlace (estado completo codificado en la URL) |
+| `P` | Imprimir / exportar PDF |
+| `E` | Expandir todos los apartados |
+| `C` | Colapsar todos los apartados |
+| `?` | Mostrar ayuda |
+| `Esc` | Cerrar diálogo o formulario abierto |
+
+Además, **Exportar** ofrece JSON (estado completo), CSV (Excel) y PDF (impresión con
+estilo dedicado).
+
+---
+
+## Configuración
+
+Variables de entorno reconocidas por `server.py`:
+
+| Variable | Default | Descripción |
+|:----------|:---------|:-------------|
+| `PORT` | `8000` | Puerto HTTP del servidor Python |
+| `BAREMO_CACHE_DIR` | dir del script | Directorio para `.plazas_cache.json` y PDFs cacheados (volumen Docker) |
+
+Constantes editables en código (`server.py`):
+
+| Constante | Valor | Notas |
+|:----------|:------|:------|
+| `CACHE_TTL` | 7 días | Refresco semanal del catálogo y de convocatorias abiertas |
+| `PDF_CACHE_TTL` | 365 días | Los PDFs del BOCYL son inmutables una vez publicados |
+| `USAL_CONCURSOS_URL` | `https://www.usal.es/node/26003` | Listado oficial de concursos PDI |
+| `USAL_RAMAS_URL` | `https://usal.es/dptos-orden-ramas` | Agrupamiento rama → departamento |
+
+---
+
+## Despliegue en producción
+
+<details>
+<summary><b>Apache vhost + certbot (HTTPS)</b></summary>
 
 ```apache
 <VirtualHost *:80>
@@ -64,30 +203,116 @@ Apache vhost mínimo:
 </VirtualHost>
 ```
 
-HTTPS con certbot:
-
 ```bash
+rsync -av --delete "WEB BAREMO PLAZAS/" user@servidor:/srv/baremo/
+ssh user@servidor "cd /srv/baremo && docker compose up -d --build"
 sudo certbot --apache -d baremo-pad.tudominio.es
 ```
 
-## Características
+</details>
 
-- **Baremo completo** (Apartados I–VI, modificación 18/12/2025): formación, docencia,
-  investigación, liderazgo, actividad profesional, méritos preferentes.
-- **Tres niveles de selección:** rama → departamento → área.
-- **Catálogo en vivo** desde el BOCYL, con panel de convocatorias abiertas y filtro por
-  palabra clave.
-- **Exportación** a JSON, CSV (Excel) y PDF (vía impresión con estilo específico).
-- **Compartir enlace:** estado completo codificado en la URL.
-- **Modo oscuro** + detección automática del sistema.
-- **Atajos de teclado:** `B` cambiar área, `D` tema, `S` compartir, `P` imprimir,
-  `E`/`C` expandir/colapsar todo, `?` ayuda.
-- **Accesibilidad:** ARIA, navegación por teclado, estados de foco visibles.
-- **Offline-first:** si el servidor no está disponible, la app sigue funcionando con el
-  `plazas.json` estático como fallback.
+<details>
+<summary><b>Healthcheck Docker</b></summary>
 
-## Aviso
+`Dockerfile` ya define un healthcheck que comprueba `/api/health` cada 60 s:
 
-Herramienta orientativa. **No sustituye a la solicitud oficial**; la presentación
-efectiva debe realizarse por los cauces que determine cada convocatoria. Los datos
-se guardan únicamente en el navegador del usuario.
+```dockerfile
+HEALTHCHECK --interval=60s --timeout=5s --start-period=10s \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)" || exit 1
+```
+
+`docker compose ps` muestra `(healthy)` cuando el endpoint responde.
+
+</details>
+
+<details>
+<summary><b>Persistencia y purga de cache</b></summary>
+
+El volumen `baremo-cache` mantiene `.plazas_cache.json` entre reinicios del contenedor.
+Para purgar la cache y forzar un re-scraping completo:
+
+```bash
+docker compose down -v        # -v elimina el volumen
+docker compose up -d --build
+```
+
+Sin Docker, simplemente borra `WEB BAREMO PLAZAS/.plazas_cache.json` y reinicia.
+
+</details>
+
+<details>
+<summary><b>Hardening (no-root, mínima superficie)</b></summary>
+
+- Imagen base: `python:3.12-slim` (sin `apt` extras).
+- Usuario no-root: `app:app` (system user/group, sin shell ni home propio).
+- Una única dependencia Python (`pypdf`), sin compiladores ni cabeceras nativas.
+- Bind a loopback en `docker-compose.yml`: el contenedor no es accesible desde fuera del host
+  salvo a través de Apache.
+
+</details>
+
+---
+
+## Cómo se descubre el catálogo
+
+Cero datos hardcodeados. Si la USAL añade un departamento, renombra un área o el BOCYL
+publica una nueva plaza, el catálogo se reconstruye solo en el siguiente refresco semanal.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant App
+    participant Server as server.py
+    participant USAL as usal.es
+    participant BOCYL
+
+    App->>Server: GET /api/plazas/catalog
+    Server->>Server: cache hit? (TTL 7d)
+    alt cache válido
+        Server-->>App: catálogo cacheado + cachedAt
+    else cache caducado o ?force=1
+        Server->>USAL: GET /node/26003
+        USAL-->>Server: HTML con sección PAD
+        Server->>Server: aislar bloque PAD · regex 20XXDLDMD###
+        loop por cada PDF del BOCYL enlazado
+            Server->>BOCYL: GET PDF
+            BOCYL-->>Server: bytes
+            Server->>Server: pypdf · extraer PLAZA / Código G###/DB#### / ÁREA / DEPARTAMENTO
+        end
+        Server->>USAL: GET /dptos-orden-ramas
+        USAL-->>Server: agrupamiento rama → departamento
+        Server->>Server: build_catalog_from_bocyl()
+        Server->>Server: persist .plazas_cache.json
+        Server-->>App: catálogo recién construido
+    end
+```
+
+El parser tolera erratas habituales del BOCYL (espaciado irregular, saltos de línea dentro
+de nombres, acentos rotos). Los PDFs se cachean en disco un año por defecto, ya que son
+inmutables una vez publicados.
+
+---
+
+## Privacidad
+
+Todos los datos del baremo (méritos añadidos, puntuación, descripciones, notas) se guardan
+**únicamente en `localStorage` del navegador del usuario**. El servidor no recibe nada
+relacionado con la autoevaluación; solo expone scraping de páginas oficiales públicas.
+
+Compartir un enlace (`S`) codifica el estado en el fragmento (`#`) de la URL. El fragmento
+**nunca se envía al servidor** según el estándar HTTP, así que un enlace compartido no
+expone datos a la USAL ni a ningún proxy intermedio.
+
+---
+
+## Aviso legal
+
+Herramienta orientativa. **No sustituye a la solicitud oficial.** La presentación efectiva
+del baremo y sus méritos debe realizarse por los cauces que determine cada convocatoria
+de la Universidad de Salamanca.
+
+Fuentes oficiales:
+
+- [Concursos PAD · usal.es/node/26003](https://www.usal.es/node/26003)
+- [Departamentos por rama · usal.es/dptos-orden-ramas](https://usal.es/dptos-orden-ramas)
+- [BOCYL · bocyl.jcyl.es](https://bocyl.jcyl.es)
