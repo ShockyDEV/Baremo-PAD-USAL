@@ -25,6 +25,11 @@ from pathlib import Path
 import os
 
 ROOT = Path(__file__).parent
+# The static site lives in ../docs so GitHub Pages can serve it straight from
+# the branch. Overridable for Docker, where the site is copied next to server.py.
+STATIC_DIR = Path(os.environ.get("BAREMO_STATIC_DIR", str(ROOT.parent / "docs")))
+# Pre-built catalogue committed to the repo, so Pages works with no backend.
+DATA_DIR = STATIC_DIR / "data"
 USAL_CONCURSOS_URL = "https://www.usal.es/node/26003"
 USAL_RAMAS_URL = "https://usal.es/dptos-orden-ramas"
 CACHE_TTL = 7 * 24 * 3600  # 1 week — refresh weekly (override with ?force=1)
@@ -212,7 +217,7 @@ def match_live_to_areas() -> dict:
     """Load plazas.json and attach matching live PAD positions to each area by
     area-name substring match against BOCYL PDF titles (when available)."""
     live = _cached("live", CACHE_TTL, scrape_open_positions)
-    plazas_path = ROOT / "plazas.json"
+    plazas_path = STATIC_DIR / "plazas.json"
     plazas = json.loads(plazas_path.read_text(encoding="utf-8"))
 
     # Best-effort enrichment: try to pull PDF metadata for each BOCYL link.
@@ -720,8 +725,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main(port: int = 8000):
-    import os
-    os.chdir(ROOT)
+    os.chdir(STATIC_DIR)
     _load_disk_cache()
     live = _cache.get("live")
     if live:
@@ -730,14 +734,43 @@ def main(port: int = 8000):
     addr = ("0.0.0.0", port)
     with ThreadingHTTPServer(addr, Handler) as httpd:
         print(f"[server] Baremo PAD dev server on http://localhost:{port}")
-        print(f"[server] Serving: {ROOT}")
+        print(f"[server] Serving: {STATIC_DIR}")
         print(f"[server] API: /api/plazas/live (?force=1)  /api/plazas/match  /api/health")
         print(f"[server] Cache TTL: {CACHE_TTL//3600}h (weekly)")
         httpd.serve_forever()
 
 
+def build_static_data() -> None:
+    """Write docs/data/{catalog,live}.json so the site works with no backend.
+
+    This is what the GitHub Actions job runs weekly: the scraper's whole point
+    is to produce a JSON blob, and a JSON blob is something GitHub Pages can
+    serve on its own. No server in production, just a refreshed file.
+    """
+    _load_disk_cache()
+    live = _cached("live", CACHE_TTL, scrape_open_positions, force=True)
+    catalog = _cached("catalog", CACHE_TTL, build_catalog_from_bocyl, force=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    for name, payload in (("catalog", catalog), ("live", live)):
+        path = DATA_DIR / f"{name}.json"
+        path.write_text(
+            json.dumps({**payload, "generadoEn": stamp}, ensure_ascii=False, indent=1),
+            encoding="utf-8",
+        )
+        print(f"[build] {path} ({path.stat().st_size // 1024} KB)")
+    meta = catalog.get("_meta", {})
+    print(f"[build] {meta.get('areas_total')} áreas · "
+          f"{meta.get('departamentos_total')} departamentos · "
+          f"{live.get('total')} convocatorias abiertas")
+
+
 if __name__ == "__main__":
     import sys
+    # --build-catalog: regenerate the static JSON the published site reads.
+    if "--build-catalog" in sys.argv:
+        build_static_data()
+        sys.exit(0)
     # --scrape-only: run the scraper once, write JSON to stdout, exit.
     # Intended for cron jobs or container healthchecks — no HTTP server.
     if "--scrape-only" in sys.argv:

@@ -1,6 +1,8 @@
 services:
   baremo:
-    build: .
+    build:
+      context: ..              # la imagen necesita server/ y docs/
+      dockerfile: server/Dockerfile
     image: baremo-pad:latest
     container_name: baremo-pad
     restart: unless-stopped

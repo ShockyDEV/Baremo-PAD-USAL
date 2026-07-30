@@ -9,10 +9,11 @@ __pycache__/
 .venv/
 venv/
 
-# Server runtime cache (weekly scrape + BOCYL PDFs)
-WEB BAREMO PLAZAS/.plazas_cache.json
-WEB BAREMO PLAZAS/cache/
-WEB BAREMO PLAZAS/bocyl-*
+# Server runtime cache (weekly scrape + BOCYL PDFs).
+# Ojo: docs/data/*.json SÍ se versiona — es lo que publica GitHub Pages.
+server/.plazas_cache.json
+server/cache/
+server/bocyl-*
 **/bocyl-*.pdf
 
 # Docker

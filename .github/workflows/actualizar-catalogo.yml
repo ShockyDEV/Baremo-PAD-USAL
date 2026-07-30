@@ -1,0 +1,50 @@
+name: Actualizar catálogo
+
+# El scraping se ejecuta aquí, no en producción: GitHub Pages sólo sirve
+# ficheros, así que horneamos el catálogo a JSON y lo commiteamos.
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # lunes, 05:00 UTC
+  workflow_dispatch:       # y a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-catalogo
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --no-cache-dir pypdf==5.1.0
+
+      # Los PDF del BOCYL son inmutables una vez publicados: cachearlos evita
+      # volver a descargar ~12 MB en cada ejecución semanal.
+      - uses: actions/cache@v4
+        with:
+          path: server/bocyl-*
+          key: bocyl-pdfs-${{ github.run_id }}
+          restore-keys: bocyl-pdfs-
+
+      - name: Reconstruir catálogo desde USAL + BOCYL
+        run: python server/server.py --build-catalog
+
+      - name: Commitear si hay cambios
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --staged --quiet; then
+            echo "Sin cambios en el catálogo."
+          else
+            git commit -m "Catálogo actualizado automáticamente desde USAL/BOCYL"
+            git push
+          fi

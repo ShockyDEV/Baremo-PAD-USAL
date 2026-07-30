@@ -956,12 +956,19 @@ async function shareLink() {
 
 /* -------------------- Live plazas ---------- */
 async function fetchLivePlazas(force = false) {
-  try {
-    const url = "/api/plazas/live" + (force ? "?force=1" : "");
-    const r = await fetch(url, { cache: "no-store" });
-    if (!r.ok) return null;
-    return await r.json();
-  } catch { return null; }
+  // Igual que el catálogo: primero el backend si lo hay, si no el fichero
+  // horneado que se publica con el sitio.
+  const sources = ["api/plazas/live" + (force ? "?force=1" : ""), "data/live.json"];
+  for (const url of sources) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) continue;
+      const data = await r.json();
+      // Marcamos el origen: sin backend no se puede prometer un refresco real.
+      return { ...data, _envivo: url.startsWith("api/") };
+    } catch {}
+  }
+  return null;
 }
 
 function _ageDescription(cachedAtSec) {
@@ -1025,7 +1032,11 @@ async function refreshLivePlazas(force = false) {
   if (panel) { panel.hidden = false; document.getElementById("liveMeta").textContent = "Consultando USAL…"; }
   const data = await fetchLivePlazas(force);
   renderLivePanel(data);
-  if (force && data) toast("Convocatorias actualizadas desde usal.es");
+  if (force && data) {
+    toast(data._envivo
+      ? "Convocatorias actualizadas desde usal.es"
+      : "Listado publicado; se actualiza automáticamente cada semana");
+  }
 }
 
 /* -------------------- Export ---------- */
@@ -1210,16 +1221,20 @@ function updatePromptCard() {
 async function boot() {
   initTheme();
 
-  // Prefer the live catalog (auto-discovered from BOCYL). Fallback to the
-  // static plazas.json if the server is offline or the endpoint is unavailable.
+  // Tres orígenes, en orden de frescura:
+  //   1. api/plazas/catalog  — servidor de desarrollo, rehace el scraping en vivo
+  //   2. data/catalog.json   — horneado semanalmente por GitHub Actions (esto es
+  //                            lo que sirve GitHub Pages, donde no hay backend)
+  //   3. plazas.json         — último recurso, listado mínimo empaquetado
   PLAZAS = null;
-  try {
-    const r = await fetch("/api/plazas/catalog", { cache: "no-store" });
-    if (r.ok) {
+  for (const url of ["api/plazas/catalog", "data/catalog.json"]) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) continue;
       const data = await r.json();
-      if (data && data.ramas && data.ramas.length > 0) PLAZAS = data;
-    }
-  } catch {}
+      if (data && data.ramas && data.ramas.length > 0) { PLAZAS = data; break; }
+    } catch {}
+  }
   if (!PLAZAS) {
     try {
       const r = await fetch("plazas.json");

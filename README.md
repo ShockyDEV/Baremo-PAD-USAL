@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="WEB%20BAREMO%20PLAZAS/assets/usal-horizontal.png" alt="Universidad de Salamanca" width="380">
+<img src="docs/assets/usal-horizontal.png" alt="Universidad de Salamanca" width="380">
 
 # Baremo PAD · Universidad de Salamanca
 
@@ -44,7 +44,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/01-welcome.png" alt="Pantalla de bienvenida con selector de rama de conocimiento" width="900">
+<img src="docs/uploads/demo/01-welcome.png" alt="Pantalla de bienvenida con selector de rama de conocimiento" width="900">
 
 <sub>Paso 1 del flujo. Cada tarjeta muestra el conteo real de departamentos y áreas que cuelgan de esa rama.</sub>
 
@@ -55,7 +55,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/02-departamento.png" alt="Selector de departamento con panel de convocatorias abiertas en USAL" width="900">
+<img src="docs/uploads/demo/02-departamento.png" alt="Selector de departamento con panel de convocatorias abiertas en USAL" width="900">
 
 <sub>El panel inferior trae las convocatorias <code>20XXDLDMD###</code> directamente del nodo oficial <code>usal.es/node/26003</code>, con fecha y enlace al BOCYL.</sub>
 
@@ -66,7 +66,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/03-area.png" alt="Selector de área de conocimiento dentro del departamento Geología" width="900">
+<img src="docs/uploads/demo/03-area.png" alt="Selector de área de conocimiento dentro del departamento Geología" width="900">
 
 <sub>Las áreas con convocatoria activa se marcan visualmente; las que no, llevan la etiqueta <code>SIN CONVOCATORIA RECIENTE</code>.</sub>
 
@@ -77,7 +77,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/04-overview.png" alt="Vista principal de la app con puntuación total y umbrales" width="900">
+<img src="docs/uploads/demo/04-overview.png" alt="Vista principal de la app con puntuación total y umbrales" width="900">
 
 <sub>El sidebar derecho recalcula la puntuación total en directo y marca el umbral alcanzado. La distribución por apartado se muestra como barras al final.</sub>
 
@@ -88,7 +88,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/05-meritos.png" alt="Listado de méritos dentro del subapartado 1.2 Contratos de investigación" width="900">
+<img src="docs/uploads/demo/05-meritos.png" alt="Listado de méritos dentro del subapartado 1.2 Contratos de investigación" width="900">
 
 <sub>Los méritos se reordenan, editan y borran con confirmación. La fecha relativa (<em>hace 1 min</em>) ayuda a auditar cuándo añadiste cada uno.</sub>
 
@@ -99,7 +99,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/pasted-1776979336277-0.png" alt="Formulario de mérito con plantilla en Apartado V" width="700">
+<img src="docs/uploads/pasted-1776979336277-0.png" alt="Formulario de mérito con plantilla en Apartado V" width="700">
 
 <sub>Apartado V — Actividad profesional. Las plantillas (<em>Año máximo / Medio año</em>) inyectan puntuación y etiqueta correctas; el campo de descripción y las notas son libres.</sub>
 
@@ -110,7 +110,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/06-dark.png" alt="Vista principal en modo oscuro" width="900">
+<img src="docs/uploads/demo/06-dark.png" alt="Vista principal en modo oscuro" width="900">
 
 <sub>Tokens de color extraídos del manual de identidad corporativa USAL. Persiste en <code>localStorage</code>.</sub>
 
@@ -121,7 +121,7 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 <br>
 
-<img src="WEB%20BAREMO%20PLAZAS/uploads/demo/07-export.png" alt="Menú de exportación con opciones JSON, CSV y PDF" width="900">
+<img src="docs/uploads/demo/07-export.png" alt="Menú de exportación con opciones JSON, CSV y PDF" width="900">
 
 <sub>El JSON guarda el estado completo y se puede re-importar más tarde. El CSV abre directo en Excel; el PDF usa <code>window.print()</code> con CSS específico de impresión.</sub>
 
@@ -131,21 +131,52 @@ Recorrido visual por la app — cada paso es expandible, pulsa para abrir.
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-    user([Navegador]) -- HTTPS --> apache[Apache · TLS]
-    apache -- 127.0.0.1:8000 --> docker[Docker container<br/>python:3.12-slim]
-    docker --> static[index.html<br/>app.js<br/>usal-tokens.css]
-    docker --> api{server.py<br/>API}
-    api -- semanal --> bocyl[(BOCYL<br/>PDFs)]
-    api -- semanal --> ramas[(usal.es<br/>dptos-orden-ramas)]
-    api -- semanal --> concursos[(usal.es<br/>node/26003)]
-    api --> cache[(.plazas_cache.json)]
+```
+Baremo-PAD-USAL/
+├── docs/                     ← sitio estático (raíz de GitHub Pages)
+│   ├── index.html · app.js · usal-tokens.css · assets/
+│   ├── data/                 ← catálogo horneado, se versiona
+│   │   ├── catalog.json      ← 175 áreas · 59 departamentos
+│   │   └── live.json         ← convocatorias PAD abiertas
+│   └── plazas.json           ← último recurso si falla todo
+├── server/                   ← scraper + servidor de desarrollo
+│   ├── server.py · Dockerfile · docker-compose.yml
+└── .github/workflows/actualizar-catalogo.yml   ← cron semanal
 ```
 
-Una sola imagen Docker (~150 MB): `python:3.12-slim` + `pypdf 5.1.0`. El frontend es estático
-y funciona offline; el backend solo se invoca para refrescar el catálogo y el listado de
-convocatorias abiertas. Apache delante hace TLS y reverse-proxy.
+**El backend no hace falta en producción.** Su único cometido es producir un JSON,
+y eso lo puede hornear GitHub Actions una vez por semana. La app busca los datos en
+tres sitios, en orden de frescura:
+
+```mermaid
+flowchart LR
+    app([Navegador]) --> a1{api/plazas/catalog}
+    a1 -- hay backend --> dev[server.py<br/>scraping en vivo]
+    a1 -- 404 --> a2{data/catalog.json}
+    a2 -- publicado --> pages[GitHub Pages<br/>horneado semanal]
+    a2 -- 404 --> a3[plazas.json<br/>respaldo mínimo]
+
+    cron[GitHub Actions<br/>lunes 05:00 UTC] --> scraper[server.py --build-catalog]
+    scraper --> bocyl[(BOCYL · PDFs)]
+    scraper --> usal[(usal.es)]
+    scraper --> pages
+```
+
+Así el sitio publicado tiene exactamente los mismos datos que el servidor local, sin
+servidor ninguno. Para desplegar con backend en vivo (Apache + Docker) sigue valiendo
+todo lo de más abajo: una sola imagen `python:3.12-slim` + `pypdf 5.1.0`.
+
+### Publicar en GitHub Pages
+
+En *Settings → Pages*, elegir **Deploy from a branch**, rama `main` y carpeta **`/docs`**.
+El catálogo se refresca solo cada lunes; también se puede lanzar a mano desde la pestaña
+*Actions* → *Actualizar catálogo* → *Run workflow*.
+
+Para regenerarlo en local:
+
+```bash
+python server/server.py --build-catalog
+```
 
 ---
 
@@ -156,8 +187,7 @@ convocatorias abiertas. Apache delante hace TLS y reverse-proxy.
 
 ```bash
 pip install pypdf==5.1.0
-cd "WEB BAREMO PLAZAS"
-python server.py 8000
+python server/server.py 8000
 # http://localhost:8000
 ```
 
@@ -174,13 +204,12 @@ curl http://localhost:8000/api/health
 <summary><b>Docker (modo producción local)</b></summary>
 
 ```bash
-cd "WEB BAREMO PLAZAS"
-docker compose up -d --build
-docker compose logs -f baremo
+docker compose -f server/docker-compose.yml up -d --build
+docker compose -f server/docker-compose.yml logs -f baremo
 ```
 
 El contenedor escucha solo en `127.0.0.1:8000` por defecto (Apache va delante con TLS).
-Para exponer el puerto directamente sin Apache, edita `docker-compose.yml` y cambia
+Para exponer el puerto directamente sin Apache, edita `server/docker-compose.yml` y cambia
 `"127.0.0.1:8000:8000"` por `"8000:8000"`.
 
 </details>
@@ -188,7 +217,7 @@ Para exponer el puerto directamente sin Apache, edita `docker-compose.yml` y cam
 <details>
 <summary><b>Sin servidor (offline puro)</b></summary>
 
-Abre `WEB BAREMO PLAZAS/index.html` directamente en el navegador. La app sigue funcionando
+Abre `docs/index.html` directamente en el navegador. La app sigue funcionando
 con `plazas.json` empaquetado como fallback. Se pierde la actualización en vivo del catálogo
 y el panel de convocatorias abiertas, pero la calculadora del baremo es 100% operativa.
 
@@ -262,7 +291,7 @@ Variables de entorno reconocidas por `server.py`:
 | `PORT` | `8000` | Puerto HTTP del servidor Python |
 | `BAREMO_CACHE_DIR` | dir del script | Directorio para `.plazas_cache.json` y PDFs cacheados (volumen Docker) |
 
-Constantes editables en código (`server.py`):
+Constantes editables en código (`server/server.py`):
 
 | Constante | Valor | Notas |
 |:----------|:------|:------|
@@ -288,7 +317,7 @@ Constantes editables en código (`server.py`):
 ```
 
 ```bash
-rsync -av --delete "WEB BAREMO PLAZAS/" user@servidor:/srv/baremo/
+rsync -av --delete --exclude .git ./ user@servidor:/srv/baremo/
 ssh user@servidor "cd /srv/baremo && docker compose up -d --build"
 sudo certbot --apache -d baremo-pad.tudominio.es
 ```
@@ -320,7 +349,7 @@ docker compose down -v        # -v elimina el volumen
 docker compose up -d --build
 ```
 
-Sin Docker, simplemente borra `WEB BAREMO PLAZAS/.plazas_cache.json` y reinicia.
+Sin Docker, simplemente borra `server/.plazas_cache.json` y reinicia.
 
 </details>
 

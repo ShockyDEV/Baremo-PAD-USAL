@@ -1,0 +1,1769 @@
+{
+ "_meta": {
+  "fuente": "USAL · áreas oficiales por departamento + BOCYL (DB#### y fechas)",
+  "actualizado": "2026-07-30 11:23:05",
+  "areas_total": 175,
+  "departamentos_total": 59,
+  "departamentos_con_plaza_abierta": 59,
+  "bocyl_plazas_total": 186,
+  "pdfs_procesados": 11,
+  "departamentos_no_oficiales": [
+   "Construcicón y Agronomía",
+   "Filología Alemana"
+  ]
+ },
+ "ramas": [
+  {
+   "id": "artes",
+   "nombre": "Artes y Humanidades",
+   "departamentos": [
+    {
+     "id": "filologia-clasica-e-indoeuropeo",
+     "nombre": "Filología Clásica e Indoeuropeo",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-filologia-clasica-e-indoeuropeo",
+     "areas": [
+      {
+       "id": "filologia-eslava",
+       "nombre": "Filología eslava",
+       "plaza": null
+      },
+      {
+       "id": "filologia-griega",
+       "nombre": "Filología griega",
+       "plaza": {
+        "ref": "DB8410",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      },
+      {
+       "id": "filologia-latina",
+       "nombre": "Filología latina",
+       "plaza": {
+        "ref": "DB8409",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "linguistica-indoeuropea",
+       "nombre": "LingÜística indoeuropea",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "filologia-francesa",
+     "nombre": "Filología Francesa",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-filologia-francesa",
+     "areas": [
+      {
+       "id": "filologia-francesa",
+       "nombre": "Filología francesa",
+       "plaza": {
+        "ref": "DB1608",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "filologia-inglesa",
+     "nombre": "Filología Inglesa",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-filologia-inglesa",
+     "areas": [
+      {
+       "id": "didactica-de-la-lengua-y-la-literatura",
+       "nombre": "Didáctica de la lengua y la literatura",
+       "plaza": null
+      },
+      {
+       "id": "filologia-inglesa",
+       "nombre": "Filología inglesa",
+       "plaza": {
+        "ref": "DB2927",
+        "fecha": "2026-06",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD6"
+       }
+      }
+     ]
+    },
+    {
+     "id": "filologia-moderna",
+     "nombre": "Filología Moderna",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-filologia-moderna",
+     "areas": [
+      {
+       "id": "estudios-de-asia-oriental",
+       "nombre": "Estudios de asia oriental",
+       "plaza": {
+        "ref": "DB1737",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "filologia-alemana",
+       "nombre": "Filología alemana",
+       "plaza": null
+      },
+      {
+       "id": "filologia-eslava",
+       "nombre": "Filología eslava",
+       "plaza": null
+      },
+      {
+       "id": "filologia-italiana",
+       "nombre": "Filología italiana",
+       "plaza": null
+      },
+      {
+       "id": "estudios-de-asia-oriental--estudios-coreanos",
+       "nombre": "Estudios de Asia Oriental (Estudios Coreanos)",
+       "no_oficial": true,
+       "plaza": {
+        "ref": "DB1736",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      }
+     ]
+    },
+    {
+     "id": "filosofia--logica-y-estetica",
+     "nombre": "Filosofía, Lógica y Estética",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-filosofia-logica-y-estetica",
+     "areas": [
+      {
+       "id": "estetica-y-teoria-de-las-artes",
+       "nombre": "Estética y teoría de las artes",
+       "plaza": null
+      },
+      {
+       "id": "filosofia",
+       "nombre": "Filosofía",
+       "plaza": {
+        "ref": "DB7723",
+        "fecha": "2025-09",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD24"
+       }
+      },
+      {
+       "id": "logica-y-filosofia-de-la-ciencia",
+       "nombre": "Lógica y filosofía de la ciencia",
+       "plaza": {
+        "ref": "DB7725",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "historia-medieval--moderna-y-contemporanea",
+     "nombre": "Historia Medieval, Moderna y Contemporánea",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-historia-medieval-moderna-y-contemporanea",
+     "areas": [
+      {
+       "id": "historia-contemporanea",
+       "nombre": "Historia contemporánea",
+       "plaza": null
+      },
+      {
+       "id": "historia-de-america",
+       "nombre": "Historia de américa",
+       "plaza": null
+      },
+      {
+       "id": "historia-medieval",
+       "nombre": "Historia medieval",
+       "plaza": null
+      },
+      {
+       "id": "historia-moderna",
+       "nombre": "Historia moderna",
+       "plaza": {
+        "ref": "DB2614",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "historia-del-arte---bellas-artes",
+     "nombre": "Historia del Arte / Bellas Artes",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-historia-del-arte-bellas-artes",
+     "areas": [
+      {
+       "id": "dibujo",
+       "nombre": "Dibujo",
+       "plaza": null
+      },
+      {
+       "id": "escultura",
+       "nombre": "Escultura",
+       "plaza": {
+        "ref": "DB2455",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      },
+      {
+       "id": "historia-del-arte",
+       "nombre": "Historia del arte",
+       "plaza": {
+        "ref": "DB2457",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "pintura",
+       "nombre": "Pintura",
+       "plaza": {
+        "ref": "DB2453",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lengua-espanola",
+     "nombre": "Lengua Española",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-lengua-espanola",
+     "areas": [
+      {
+       "id": "didactica-de-la-lengua-y-la-literatura",
+       "nombre": "Didáctica de la lengua y la literatura",
+       "plaza": {
+        "ref": "DB2862",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      },
+      {
+       "id": "estudios-arabes-e-islamicos",
+       "nombre": "Estudios árabes e islámicos",
+       "plaza": {
+        "ref": "DB2858",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      },
+      {
+       "id": "estudios-hebreos-y-arameos",
+       "nombre": "Estudios hebreos y arameos",
+       "plaza": null
+      },
+      {
+       "id": "filologia-catalana",
+       "nombre": "Filología catalana",
+       "plaza": {
+        "ref": "DB2859",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      },
+      {
+       "id": "filologia-romanica",
+       "nombre": "Filología románica",
+       "plaza": null
+      },
+      {
+       "id": "filologia-vasca",
+       "nombre": "Filología vasca",
+       "plaza": {
+        "ref": "DB2848",
+        "fecha": "2025-12",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD31"
+       }
+      },
+      {
+       "id": "lengua-espanola",
+       "nombre": "Lengua española",
+       "plaza": {
+        "ref": "DB2854",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "linguistica-general",
+       "nombre": "LingÜística general",
+       "plaza": {
+        "ref": "DB2849",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "teoria-de-la-literatura-y-literatura-comparada",
+       "nombre": "Teoría de la literatura y literatura comparada",
+       "plaza": {
+        "ref": "DB2860",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "literatura-espanola-e-hispanoamericana",
+     "nombre": "Literatura Española e Hispanoamericana",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-literatura-espanola-e-hispanoamericana",
+     "areas": [
+      {
+       "id": "literatura-espanola",
+       "nombre": "Literatura española",
+       "plaza": {
+        "ref": "DB8309",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "prehistoria--historia-antigua-y-arqueologia",
+     "nombre": "Prehistoria, Historia Antigua y Arqueología",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-prehistoria-historia-antigua-y-arqueologia",
+     "areas": [
+      {
+       "id": "arqueologia",
+       "nombre": "Arqueología",
+       "plaza": null
+      },
+      {
+       "id": "ciencias-y-tecnicas-historiograficas",
+       "nombre": "Ciencias y técnicas historiográficas",
+       "plaza": null
+      },
+      {
+       "id": "historia-antigua",
+       "nombre": "Historia antigua",
+       "plaza": {
+        "ref": "DB8608",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "prehistoria",
+       "nombre": "Prehistoria",
+       "plaza": {
+        "ref": "DB8610",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "traduccion-e-interpretacion",
+     "nombre": "Traducción e Interpretación",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-traduccion-e-interpretacion",
+     "areas": [
+      {
+       "id": "filologia-francesa",
+       "nombre": "Filología francesa",
+       "plaza": null
+      },
+      {
+       "id": "filologia-inglesa",
+       "nombre": "Filología inglesa",
+       "plaza": null
+      },
+      {
+       "id": "traduccion-e-interpretacion",
+       "nombre": "Traducción e interpretación",
+       "plaza": {
+        "ref": "DB5228",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ciencias",
+   "nombre": "Ciencias",
+   "departamentos": [
+    {
+     "id": "biologia-animal--ecologia--parasitologia--edafol",
+     "nombre": "Biología Animal, Ecología, Parasitología, Edafología y Química Agrícola",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-biologia-animal-ecologia-parasitologia-edafologia-y-quimica-agricola",
+     "areas": [
+      {
+       "id": "antropologia-fisica",
+       "nombre": "Antropología física",
+       "plaza": null
+      },
+      {
+       "id": "ecologia",
+       "nombre": "Ecología",
+       "plaza": null
+      },
+      {
+       "id": "edafologia-y-quimica-agricola",
+       "nombre": "Edafología y química agrícola",
+       "plaza": null
+      },
+      {
+       "id": "parasitologia",
+       "nombre": "Parasitología",
+       "plaza": {
+        "ref": "DB4320",
+        "fecha": "2025-05",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD19"
+       }
+      },
+      {
+       "id": "sanidad-animal",
+       "nombre": "Sanidad animal",
+       "plaza": null
+      },
+      {
+       "id": "zoologia",
+       "nombre": "Zoología",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "biologia-celular-y-patologia",
+     "nombre": "Biología Celular y Patología",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-biologia-celular-y-patologia",
+     "areas": [
+      {
+       "id": "anatomia-patologica",
+       "nombre": "Anatomía patológica",
+       "plaza": null
+      },
+      {
+       "id": "biologia-celular",
+       "nombre": "Biología celular",
+       "plaza": null
+      },
+      {
+       "id": "histologia",
+       "nombre": "Histología",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "bioquimica-y-biologia-molecular",
+     "nombre": "Bioquímica y Biología Molecular",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-bioquimica-y-biologia-molecular",
+     "areas": [
+      {
+       "id": "bioquimica-y-biologia-molecular",
+       "nombre": "Bioquímica y biología molecular",
+       "plaza": {
+        "ref": "DB0414",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "botanica-y-fisiologia-vegetal",
+     "nombre": "Botánica y Fisiología Vegetal",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-botanica-y-fisiologia-vegetal",
+     "areas": [
+      {
+       "id": "botanica",
+       "nombre": "Botánica",
+       "plaza": {
+        "ref": "DB8016",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      },
+      {
+       "id": "fisiologia-vegetal",
+       "nombre": "Fisiología vegetal",
+       "plaza": {
+        "ref": "DB8015",
+        "fecha": "2025-05",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD19"
+       }
+      }
+     ]
+    },
+    {
+     "id": "estadistica",
+     "nombre": "Estadística",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-estadistica",
+     "areas": [
+      {
+       "id": "estadistica-e-investigacion-operativa",
+       "nombre": "Estadística e investigación operativa",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "fisica-aplicada",
+     "nombre": "Física Aplicada",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-fisica-aplicada",
+     "areas": [
+      {
+       "id": "electromagnetismo",
+       "nombre": "Electromagnetismo",
+       "plaza": null
+      },
+      {
+       "id": "electronica",
+       "nombre": "Electrónica",
+       "plaza": null
+      },
+      {
+       "id": "fisica-aplicada",
+       "nombre": "Física aplicada",
+       "plaza": {
+        "ref": "DB4621",
+        "fecha": "2026-06",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD6"
+       }
+      },
+      {
+       "id": "fisica-de-la-materia-condensada",
+       "nombre": "Física de la materia condensada",
+       "plaza": null
+      },
+      {
+       "id": "optica",
+       "nombre": "óptica",
+       "plaza": null
+      },
+      {
+       "id": "tecnologia-electronica",
+       "nombre": "Tecnología electrónica",
+       "plaza": {
+        "ref": "DB4619",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fisica-fundamental",
+     "nombre": "Física Fundamental",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-fisica-fundamental",
+     "areas": [
+      {
+       "id": "fisica-atomica--molecular-y-nuclear",
+       "nombre": "Física atómica, molecular y nuclear",
+       "plaza": null
+      },
+      {
+       "id": "fisica-de-la-tierra",
+       "nombre": "Física de la tierra",
+       "plaza": null
+      },
+      {
+       "id": "fisica-teorica",
+       "nombre": "Física teórica",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "geologia",
+     "nombre": "Geología",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-geologia",
+     "areas": [
+      {
+       "id": "cristalografia-y-mineralogia",
+       "nombre": "Cristalografía y mineralogía",
+       "plaza": null
+      },
+      {
+       "id": "estratigrafia",
+       "nombre": "Estratigrafía",
+       "plaza": null
+      },
+      {
+       "id": "geodinamica-externa",
+       "nombre": "Geodinámica externa",
+       "plaza": null
+      },
+      {
+       "id": "geodinamica-interna",
+       "nombre": "Geodinámica interna",
+       "plaza": null
+      },
+      {
+       "id": "paleontologia",
+       "nombre": "Paleontología",
+       "plaza": null
+      },
+      {
+       "id": "petrologia-y-geoquimica",
+       "nombre": "Petrología y geoquímica",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "matematica-aplicada",
+     "nombre": "Matemática Aplicada",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-matematica-aplicada",
+     "areas": [
+      {
+       "id": "matematica-aplicada",
+       "nombre": "Matemática aplicada",
+       "plaza": {
+        "ref": "DB6706",
+        "fecha": "2026-06",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD6"
+       }
+      }
+     ]
+    },
+    {
+     "id": "matematicas",
+     "nombre": "Matemáticas",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-matematicas",
+     "areas": [
+      {
+       "id": "algebra",
+       "nombre": "álgebra",
+       "plaza": null
+      },
+      {
+       "id": "analisis-matematico",
+       "nombre": "Análisis matemático",
+       "plaza": {
+        "ref": "DB6409",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "geometria-y-topologia",
+       "nombre": "Geometría y topología",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "microbiologia-y-genetica",
+     "nombre": "Microbiología y Genética",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-microbiologia-y-genetica",
+     "areas": [
+      {
+       "id": "genetica",
+       "nombre": "Genética",
+       "plaza": {
+        "ref": "DB4910",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      },
+      {
+       "id": "microbiologia",
+       "nombre": "Microbiología",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "quimica-analitica--nutricion-y-bromatologia",
+     "nombre": "Química Analítica, Nutrición y Bromatología",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-quimica-analitica-nutricion-y-bromatologia",
+     "areas": [
+      {
+       "id": "nutricion-y-bromatologia",
+       "nombre": "Nutrición y bromatología",
+       "plaza": {
+        "ref": "DB3821",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "quimica-analitica",
+       "nombre": "Química analítica",
+       "plaza": {
+        "ref": "DB3820",
+        "fecha": "2026-06",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD6"
+       }
+      }
+     ]
+    },
+    {
+     "id": "quimica-fisica",
+     "nombre": "Química Física",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-quimica-fisica",
+     "areas": [
+      {
+       "id": "quimica-fisica",
+       "nombre": "Química física",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "quimica-inorganica",
+     "nombre": "Química Inorgánica",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-quimica-inorganica",
+     "areas": [
+      {
+       "id": "quimica-inorganica",
+       "nombre": "Química inorgánica",
+       "plaza": {
+        "ref": "DB4008",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      }
+     ]
+    },
+    {
+     "id": "quimica-organica",
+     "nombre": "Química Orgánica",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-quimica-organica",
+     "areas": [
+      {
+       "id": "quimica-organica",
+       "nombre": "Quimica orgánica",
+       "plaza": {
+        "ref": "DB4104",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salud",
+   "nombre": "Ciencias de la Salud",
+   "departamentos": [
+    {
+     "id": "anatomia-e-histologia-humanas",
+     "nombre": "Anatomía e Histología Humanas",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-anatomia-e-histologia-humanas",
+     "areas": [
+      {
+       "id": "anatomia-y-embriologia-humana",
+       "nombre": "Anatomía y embriología humana",
+       "plaza": null
+      },
+      {
+       "id": "histologia",
+       "nombre": "Histología",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "ciencias-biomedicas-y-del-diagnostico",
+     "nombre": "Ciencias Biomédicas y del Diagnóstico",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-ciencias-biomedicas-y-del-diagnostico",
+     "areas": [
+      {
+       "id": "historia-de-la-ciencia",
+       "nombre": "Historia de la ciencia",
+       "plaza": null
+      },
+      {
+       "id": "medicina-legal-y-forense",
+       "nombre": "Medicina legal y forense",
+       "plaza": null
+      },
+      {
+       "id": "medicina-preventiva-y-salud-publica",
+       "nombre": "Medicina preventiva y salud pública",
+       "plaza": null
+      },
+      {
+       "id": "microbiologia",
+       "nombre": "Microbiología",
+       "plaza": null
+      },
+      {
+       "id": "obstetricia-y-ginecologia",
+       "nombre": "Obstetricia y ginecología",
+       "plaza": null
+      },
+      {
+       "id": "pediatria",
+       "nombre": "Pediatría",
+       "plaza": null
+      },
+      {
+       "id": "radiologia-y-medicina-fisica",
+       "nombre": "Radiología y medicina física",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "ciencias-farmaceuticas",
+     "nombre": "Ciencias Farmacéuticas",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-ciencias-farmaceuticas",
+     "areas": [
+      {
+       "id": "farmacia-y-tecnologia-farmaceutica",
+       "nombre": "Farmacia y tecnología farmacéutica",
+       "plaza": {
+        "ref": "DB8112",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      },
+      {
+       "id": "quimica-farmaceutica",
+       "nombre": "Química farmaceútica",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "cirugia",
+     "nombre": "Cirugía",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-cirugia",
+     "areas": [
+      {
+       "id": "cirugia",
+       "nombre": "Cirugía",
+       "plaza": null
+      },
+      {
+       "id": "estomatologia",
+       "nombre": "Estomatología",
+       "plaza": null
+      },
+      {
+       "id": "oftalmologia",
+       "nombre": "Oftalmología",
+       "plaza": null
+      },
+      {
+       "id": "otorrinolaringologia",
+       "nombre": "Otorrinolaringología",
+       "plaza": null
+      },
+      {
+       "id": "traumatologia-y-ortopedia",
+       "nombre": "Traumatología y ortopedia",
+       "plaza": null
+      },
+      {
+       "id": "urologia",
+       "nombre": "Urología",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "enfermeria-y-fisioterapia",
+     "nombre": "Enfermería y Fisioterapia",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-enfermeria-y-fisioterapia",
+     "areas": [
+      {
+       "id": "enfermeria",
+       "nombre": "Enfermería",
+       "plaza": {
+        "ref": "DB7920",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fisiologia-y-farmacologia",
+     "nombre": "Fisiología y Farmacología",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-fisiologia-y-farmacologia",
+     "areas": [
+      {
+       "id": "farmacologia",
+       "nombre": "Farmacología",
+       "plaza": null
+      },
+      {
+       "id": "fisiologia",
+       "nombre": "Fisiología",
+       "plaza": {
+        "ref": "DB2130",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      },
+      {
+       "id": "toxicologia",
+       "nombre": "Toxicología",
+       "plaza": {
+        "ref": "DB2131",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "medicina",
+     "nombre": "Medicina",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-medicina",
+     "areas": [
+      {
+       "id": "ciencias-morfologicas",
+       "nombre": "Ciencias morfológicas",
+       "plaza": null
+      },
+      {
+       "id": "dermatologia",
+       "nombre": "Dermatología",
+       "plaza": null
+      },
+      {
+       "id": "inmunologia",
+       "nombre": "Inmunología",
+       "plaza": null
+      },
+      {
+       "id": "medicina",
+       "nombre": "Medicina",
+       "plaza": null
+      },
+      {
+       "id": "psiquiatria",
+       "nombre": "Psiquiatría",
+       "plaza": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sociales",
+   "nombre": "Ciencias Sociales y Jurídicas",
+   "departamentos": [
+    {
+     "id": "administracion-y-economia-de-la-empresa",
+     "nombre": "Administración y Economía de la Empresa",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-administracion-y-economia-de-la-empresa",
+     "areas": [
+      {
+       "id": "comercializacion-e-investigacion-de-mercados",
+       "nombre": "Comercialización e investigación de mercados",
+       "plaza": null
+      },
+      {
+       "id": "economia-financiera-y-contabilidad",
+       "nombre": "Economía financiera y contabilidad",
+       "plaza": {
+        "ref": "DB7526",
+        "fecha": "2025-10",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD29"
+       }
+      },
+      {
+       "id": "organizacion-de-empresas",
+       "nombre": "Organización de empresas",
+       "plaza": {
+        "ref": "DB7528",
+        "fecha": "2025-12",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD31"
+       }
+      }
+     ]
+    },
+    {
+     "id": "biblioteconomia-y-documentacion",
+     "nombre": "Biblioteconomía y Documentación",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-biblioteconomia-y-documentacion",
+     "areas": [
+      {
+       "id": "biblioteconomia-y-documentacion",
+       "nombre": "Biblioteconomía y documentación",
+       "plaza": {
+        "ref": "DB6909",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "derecho-administrativo--financiero-y-procesal",
+     "nombre": "Derecho Administrativo, Financiero y Procesal",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-derecho-administrativo-financiero-y-procesal",
+     "areas": [
+      {
+       "id": "derecho-administrativo",
+       "nombre": "Derecho administrativo",
+       "plaza": {
+        "ref": "DB6020",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "derecho-financiero-y-tributario",
+       "nombre": "Derecho financiero y tributario",
+       "plaza": null
+      },
+      {
+       "id": "derecho-procesal",
+       "nombre": "Derecho procesal",
+       "plaza": {
+        "ref": "DB6023",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "derecho-privado",
+     "nombre": "Derecho Privado",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-derecho-privado",
+     "areas": [
+      {
+       "id": "derecho-civil",
+       "nombre": "Derecho civil",
+       "plaza": null
+      },
+      {
+       "id": "derecho-eclesiastico-del-estado",
+       "nombre": "Derecho eclesiástico del estado",
+       "plaza": null
+      },
+      {
+       "id": "derecho-internacional-privado",
+       "nombre": "Derecho internacional privado",
+       "plaza": {
+        "ref": "DB0720",
+        "fecha": "2025-09",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD24"
+       }
+      },
+      {
+       "id": "derecho-mercantil",
+       "nombre": "Derecho mercantil",
+       "plaza": null
+      },
+      {
+       "id": "derecho-romano",
+       "nombre": "Derecho romano",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "derecho-publico-general",
+     "nombre": "Derecho Público General",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-derecho-publico-general",
+     "areas": [
+      {
+       "id": "derecho-constitucional",
+       "nombre": "Derecho constitucional",
+       "plaza": {
+        "ref": "DB6154",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "derecho-de-trabajo-y-trabajo-social",
+     "nombre": "Derecho de Trabajo y Trabajo Social",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-derecho-de-trabajo-y-trabajo-social",
+     "areas": [
+      {
+       "id": "derecho-del-trabajo-y-de-la-seguridad-social",
+       "nombre": "Derecho del trabajo y de la seguridad social",
+       "plaza": null
+      },
+      {
+       "id": "trabajo-social-y-servicios-sociales",
+       "nombre": "Trabajo social y servicios sociales",
+       "plaza": {
+        "ref": "DB5812",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "didactica-de-la-expresion-musical--plastica-y-co",
+     "nombre": "Didáctica de la Expresión Musical, Plástica y Corporal",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-didactica-de-la-expresion-musical-plastica-y-corporal",
+     "areas": [
+      {
+       "id": "didactica-de-la-expresion-corporal",
+       "nombre": "Didáctica de la expresión corporal",
+       "plaza": {
+        "ref": "DB0927",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "didactica-de-la-expresion-musical",
+       "nombre": "Didáctica de la expresión musical",
+       "plaza": {
+        "ref": "DB0931",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      },
+      {
+       "id": "didactica-de-la-expresion-plastica",
+       "nombre": "Didáctica de la expresión plástica",
+       "plaza": {
+        "ref": "DB0930",
+        "fecha": "2025-11",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD30"
+       }
+      },
+      {
+       "id": "educacion-fisica-y-deportiva",
+       "nombre": "Educación física y deportiva",
+       "plaza": null
+      },
+      {
+       "id": "musica",
+       "nombre": "Música",
+       "plaza": {
+        "ref": "DB0932",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "didactica-de-las-matematicas-y-de-las-ciencias-e",
+     "nombre": "Didáctica de las Matemáticas y de las Ciencias Experimentales",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-didactica-de-las-matematicas-y-de-las-ciencias-experimentales",
+     "areas": [
+      {
+       "id": "didactica-de-la-matematica",
+       "nombre": "Didáctica de la matemática",
+       "plaza": {
+        "ref": "DB1016",
+        "fecha": "2025-09",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD24"
+       }
+      },
+      {
+       "id": "didactica-de-las-ciencias-experimentales",
+       "nombre": "Didáctica de las ciencias experimentales",
+       "plaza": {
+        "ref": "DB1012",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "didactica--organizacion-y-metodos-de-investigaci",
+     "nombre": "Didáctica, Organización y Métodos de Investigación",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-didactica-organizacion-y-metodos-de-investigacion",
+     "areas": [
+      {
+       "id": "didactica-y-organizacion-escolar",
+       "nombre": "Didáctica y organización escolar",
+       "plaza": {
+        "ref": "DB1140",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "metodos-de-investigacion-y-diagnostico-en-educac",
+       "nombre": "Métodos de investigación y diagnóstico en educac.",
+       "plaza": {
+        "ref": "DB1138",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "economia-aplicada",
+     "nombre": "Economía Aplicada",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-economia-aplicada",
+     "areas": [
+      {
+       "id": "economia-aplicada",
+       "nombre": "Economía aplicada",
+       "plaza": {
+        "ref": "DB5906",
+        "fecha": "2026-07",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD9"
+       }
+      }
+     ]
+    },
+    {
+     "id": "economia-e-historia-economica",
+     "nombre": "Economía e Historia Económica",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-economia-e-historia-economica",
+     "areas": [
+      {
+       "id": "fundamentos-del-analisis-economico",
+       "nombre": "Fundamentos del análisis económico",
+       "plaza": {
+        "ref": "DB5312",
+        "fecha": "2026-06",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD6"
+       }
+      },
+      {
+       "id": "historia-e-instituciones-economicas",
+       "nombre": "Historia e instituciones económicas",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "geografia",
+     "nombre": "Geografía",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-geografia",
+     "areas": [
+      {
+       "id": "analisis-geografico-regional",
+       "nombre": "Análisis geográfico regional",
+       "plaza": null
+      },
+      {
+       "id": "didactica-de-las-ciencias-sociales",
+       "nombre": "Didáctica de las ciencias sociales",
+       "plaza": null
+      },
+      {
+       "id": "geografia-fisica",
+       "nombre": "Geografía física",
+       "plaza": null
+      },
+      {
+       "id": "geografia-humana",
+       "nombre": "Geografía humana",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "historia-del-derecho-y-filosofia-juridica--moral",
+     "nombre": "Historia del Derecho y Filosofía Jurídica, Moral y Política",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-historia-del-derecho-y-filosofia-juridica-moral-y-politica",
+     "areas": [
+      {
+       "id": "filosofia-del-derecho",
+       "nombre": "Filosofía del derecho",
+       "plaza": null
+      },
+      {
+       "id": "filosofia-moral",
+       "nombre": "Filosofía moral",
+       "plaza": null
+      },
+      {
+       "id": "historia-del-derecho-y-de-las-instituciones",
+       "nombre": "Historia del derecho y de las instituciones",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "personalidad--evaluacion-y-tratamiento-psicologi",
+     "nombre": "Personalidad, Evaluación y Tratamiento Psicológicos",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-personalidad-evaluacion-y-tratamiento-psicologicos",
+     "areas": [
+      {
+       "id": "personalidad--evaluacion-y-tratamiento-psicologi",
+       "nombre": "Personalidad, evaluación y tratamiento psicológico",
+       "plaza": {
+        "ref": "DB8719",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "psicologia-basica--psicobiologia-y-metodologia-d",
+     "nombre": "Psicología Básica, Psicobiología y Metodología de las Ciencias del Comportamiento",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-psicologia-basica-psicobiologia-y-metodologia-de-las-ciencias-del-comportamiento",
+     "areas": [
+      {
+       "id": "metodologia-de-las-ciencias-del-comportamiento",
+       "nombre": "Metodología de las ciencias del comportamiento",
+       "plaza": {
+        "ref": "DB4730",
+        "fecha": "2026-07",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD9"
+       }
+      },
+      {
+       "id": "psicobiologia",
+       "nombre": "Psicobiología",
+       "plaza": null
+      },
+      {
+       "id": "psicologia-basica",
+       "nombre": "Psicología básica",
+       "plaza": {
+        "ref": "DB4729",
+        "fecha": "2026-07",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD9"
+       }
+      }
+     ]
+    },
+    {
+     "id": "psicologia-evolutiva-y-de-la-educacion",
+     "nombre": "Psicología Evolutiva y de la Educación",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-psicologia-evolutiva-y-de-la-educacion",
+     "areas": [
+      {
+       "id": "psicologia-evolutiva-y-de-la-educacion",
+       "nombre": "Psicología evolutiva y de la educación",
+       "plaza": {
+        "ref": "DB5524",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "psicologia-social-y-antropologia",
+     "nombre": "Psicología Social y Antropología",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-psicologia-social-y-antropologia",
+     "areas": [
+      {
+       "id": "antropologia-social",
+       "nombre": "Antropología social",
+       "plaza": {
+        "ref": "DB5721",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "psicologia-social",
+       "nombre": "Psicología social",
+       "plaza": {
+        "ref": "DB5720",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "sociologia-y-comunicacion",
+     "nombre": "Sociología y Comunicación",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-sociologia-y-comunicacion",
+     "areas": [
+      {
+       "id": "comunicacion-audiovisual-y-publicidad",
+       "nombre": "Comunicación audiovisual y publicidad",
+       "plaza": {
+        "ref": "DB7061",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      },
+      {
+       "id": "sociologia",
+       "nombre": "Sociología",
+       "plaza": {
+        "ref": "DB7059",
+        "fecha": "2026-03",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "teoria-e-historia-de-la-educacion",
+     "nombre": "Teoría e Historia de la Educación",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-teoria-e-historia-de-la-educacion",
+     "areas": [
+      {
+       "id": "teoria-e-historia-de-la-educacion",
+       "nombre": "Teoría e historia de la educación",
+       "plaza": {
+        "ref": "DB4221",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "construcicon-y-agronomia",
+     "nombre": "Construcicón y Agronomía",
+     "oficial": false,
+     "areas": [
+      {
+       "id": "ingenieria-agroforestal",
+       "nombre": "Ingeniería Agroforestal",
+       "plaza": {
+        "ref": "DB7219",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "filologia-alemana",
+     "nombre": "Filología Alemana",
+     "oficial": false,
+     "areas": [
+      {
+       "id": "filologia-alemana",
+       "nombre": "Filología Alemana",
+       "plaza": {
+        "ref": "DB1746",
+        "fecha": "2026-07",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD9"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingenieria",
+   "nombre": "Ingeniería y Arquitectura",
+   "departamentos": [
+    {
+     "id": "construccion-y-agronomia",
+     "nombre": "Construcción y Agronomía",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-construccion-y-agronomia",
+     "areas": [
+      {
+       "id": "ciencia-de-los-materiales-e-ingenieria-metalurgi",
+       "nombre": "Ciencia de los materiales e ingeniería metalúrgica",
+       "plaza": null
+      },
+      {
+       "id": "construcciones-arquitectonicas",
+       "nombre": "Construcciones arquitectónicas",
+       "plaza": {
+        "ref": "DB7221",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "expresion-grafica-en-la-ingenieria",
+       "nombre": "Expresión gráfica en la ingeniería",
+       "plaza": null
+      },
+      {
+       "id": "ingenieria-agroforestal",
+       "nombre": "Ingeniería agroforestal",
+       "plaza": null
+      },
+      {
+       "id": "ingenieria-de-la-construccion",
+       "nombre": "Ingeniería de la construcción",
+       "plaza": null
+      },
+      {
+       "id": "produccion-animal",
+       "nombre": "Producción animal",
+       "plaza": null
+      },
+      {
+       "id": "produccion-vegetal",
+       "nombre": "Producción vegetal",
+       "plaza": null
+      },
+      {
+       "id": "tecnologia-de-alimentos",
+       "nombre": "Tecnología de alimentos",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "informatica-y-automatica",
+     "nombre": "Informática y Automática",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-informatica-y-automatica",
+     "areas": [
+      {
+       "id": "arquitectura-y-tecnologia-de-computadores",
+       "nombre": "Arquitectura y tecnología de computadores",
+       "plaza": null
+      },
+      {
+       "id": "ciencia-de-la-computacion-e-inteligencia-artific",
+       "nombre": "Ciencia de la computación e inteligencia artificial",
+       "plaza": {
+        "ref": "DB6224",
+        "fecha": "2025-03",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD10"
+       }
+      },
+      {
+       "id": "ingenieria-de-sistemas-y-automatica",
+       "nombre": "Ingeniería de sistemas y automática",
+       "plaza": null
+      },
+      {
+       "id": "lenguajes-y-sistemas-informaticos",
+       "nombre": "Lenguajes y sistemas informáticos",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "ingenieria-cartografica-y-del-terreno",
+     "nombre": "Ingeniería Cartográfica y del Terreno",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-ingenieria-cartografica-y-del-terreno",
+     "areas": [
+      {
+       "id": "ingenieria-cartografica--geodesica-y-fotogrametr",
+       "nombre": "Ingeniería cartográfica, geodésica y fotogrametría",
+       "plaza": null
+      },
+      {
+       "id": "ingenieria-hidraulica",
+       "nombre": "Ingeniería hidráulica",
+       "plaza": {
+        "ref": "DB7307",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "prospeccion-e-investigacion-minera",
+       "nombre": "Prospección e investigación minera",
+       "plaza": {
+        "ref": "DB7306",
+        "fecha": "2025-05",
+        "estado": "en curso",
+        "convocatoria": "2025DLDMD19"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ingenieria-mecanica",
+     "nombre": "Ingeniería Mecánica",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-ingenieria-mecanica",
+     "areas": [
+      {
+       "id": "ingenieria-de-los-procesos-de-fabricacion",
+       "nombre": "Ingeniería de los procesos de fabricación",
+       "plaza": {
+        "ref": "DB7114",
+        "fecha": "2026-05",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD4"
+       }
+      },
+      {
+       "id": "ingenieria-electrica",
+       "nombre": "Ingeniería eléctrica",
+       "plaza": null
+      },
+      {
+       "id": "ingenieria-mecanica",
+       "nombre": "Ingeniería mecánica",
+       "plaza": null
+      },
+      {
+       "id": "maquinas-y-motores-termicos",
+       "nombre": "Máquinas y motores térmicos",
+       "plaza": null
+      },
+      {
+       "id": "mecanica-de-fluidos",
+       "nombre": "Mecánica de fluidos",
+       "plaza": null
+      },
+      {
+       "id": "mecanica-de-medios-continuos-y-teoria-de-estruct",
+       "nombre": "Mecánica de medios continuos y teoría de estruct.",
+       "plaza": null
+      },
+      {
+       "id": "proyectos-de-ingenieria",
+       "nombre": "Proyectos de ingeniería",
+       "plaza": null
+      }
+     ]
+    },
+    {
+     "id": "ingenieria-quimica-y-textil",
+     "nombre": "Ingeniería Química y Textil",
+     "oficial": true,
+     "url": "https://usal.es/departamento-de-ingenieria-quimica-y-textil",
+     "areas": [
+      {
+       "id": "ingenieria-quimica",
+       "nombre": "Ingeniería química",
+       "plaza": {
+        "ref": "DB2714",
+        "fecha": "2026-04",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD3"
+       }
+      },
+      {
+       "id": "ingenieria-textil-y-papelera",
+       "nombre": "Ingeniería textil y papelera",
+       "plaza": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generadoEn": "2026-07-30 11:23:05"
+}
