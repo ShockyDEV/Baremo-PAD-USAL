@@ -687,6 +687,70 @@ body {
 }
 .preset-chip:hover strong { color: var(--usal-rojo-vitor); }
 
+.preset-chip[aria-pressed="true"] {
+  border-color: var(--usal-rojo-vitor);
+  background: var(--usal-rojo-05);
+  color: var(--usal-rojo-vitor);
+  box-shadow: inset 0 0 0 1px var(--usal-rojo-vitor);
+}
+.preset-chip[aria-pressed="true"] strong { color: var(--usal-rojo-vitor); }
+
+/* ---------- Selector de cantidad (cantidad × puntuación oficial) ---------- */
+.af-qty {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 14px; padding: 10px 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-1);
+  border-left: 3px solid var(--usal-rojo-vitor);
+  border-radius: var(--radius-md);
+}
+.af-qty[hidden] { display: none; }
+.af-qty-lbl {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: var(--tracking-caps); text-transform: uppercase;
+  color: var(--fg-3);
+}
+.qty-stepper {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  overflow: hidden; background: var(--bg-1);
+}
+.qty-btn {
+  border: 0; background: var(--bg-2); color: var(--fg-1);
+  width: 32px; cursor: pointer;
+  font-family: var(--font-sans); font-size: 17px; font-weight: 700; line-height: 1;
+  transition: background 120ms ease, color 120ms ease;
+}
+.qty-btn:hover { background: var(--usal-rojo-05); color: var(--usal-rojo-vitor); }
+.qty-btn:focus-visible { outline: 2px solid var(--state-focus-ring); outline-offset: -2px; }
+.qty-input {
+  width: 58px; padding: 7px 0;
+  border: 0; border-left: 1px solid var(--border-2); border-right: 1px solid var(--border-2);
+  text-align: center; background: var(--bg-1); color: var(--fg-1);
+  font-family: var(--font-mono); font-size: 15px; font-weight: 600;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+  outline: none; -moz-appearance: textfield; appearance: textfield;
+}
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-input:focus { box-shadow: inset 0 0 0 2px var(--state-focus-ring); }
+.af-qty-calc {
+  font-family: var(--font-mono); font-size: 13px; color: var(--fg-2);
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+
+.item-qty {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  color: var(--usal-rojo-vitor);
+  background: var(--usal-rojo-05);
+  border: 1px solid var(--usal-rojo-25);
+  border-radius: var(--radius-pill);
+  padding: 1px 7px; margin-left: 7px; white-space: nowrap;
+  vertical-align: 1px;
+}
+
 .af-fields { display: grid; grid-template-columns: 1fr 120px; gap: 12px; margin-bottom: 12px; }
 @media (max-width: 560px) { .af-fields { grid-template-columns: 1fr; } }
 .input {
@@ -774,11 +838,91 @@ body {
 
 .sparks { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-1); }
 .sparks .eyebrow { font-size: 10px; color: var(--fg-3); margin-bottom: 12px; }
-.sparks-row { display: flex; align-items: flex-end; gap: 6px; height: 56px; }
-.spark { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
-.spark-bar { width: 100%; background: var(--usal-gris-plata); height: 44px; position: relative; display: flex; align-items: flex-end; justify-content: center; }
-.spark-bar > span { display: block; width: 100%; background: var(--usal-rojo-vitor); transition: height 400ms ease-out; }
-.spark-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--fg-3); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.sparks-row { display: flex; align-items: flex-end; gap: 8px; height: 60px; }
+.spark { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+
+/* ---- El vaso ---- */
+.spark-bar {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.06) 100%), var(--usal-gris-plata);
+  /* silueta de vasito: laterales ligeramente cónicos + base achaflanada */
+  clip-path: polygon(1% 0, 99% 0, 93% 86%, 88% 95%, 79% 100%, 21% 100%, 12% 95%, 7% 86%);
+  display: flex; align-items: flex-end; justify-content: center;
+  transition: transform 220ms cubic-bezier(.34,1.56,.64,1);
+}
+/* brillo del cristal */
+.spark-bar::after {
+  content: "";
+  position: absolute; top: 7%; left: 17%;
+  width: 14%; height: 60%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.10));
+  pointer-events: none; z-index: 3;
+}
+
+/* ---- La bebida ---- */
+.spark-bar > span {
+  position: relative;
+  display: block;
+  width: 140%; margin: 0 -20%;   /* holgura para que el vaivén no descubra las esquinas */
+  background: var(--usal-rojo-vitor);
+  transform-origin: 50% 100%;
+  transition: height 520ms cubic-bezier(.22,1,.36,1);
+  z-index: 1;
+}
+/* superficie ondulada: dos capas a distinta velocidad */
+.spark-bar > span::before,
+.spark-bar > span::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 7px;
+  background-repeat: repeat-x;
+  background-size: 26px 7px;
+  pointer-events: none;
+}
+.spark-bar > span::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='7' viewBox='0 0 26 7'%3E%3Cpath d='M0 3.5q6.5-3.4 13 0t13 0V7H0Z' fill='%23d22020'/%3E%3C/svg%3E");
+  animation: sparkWave 3.1s linear infinite;
+}
+.spark-bar > span::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='7' viewBox='0 0 26 7'%3E%3Cpath d='M0 3.5q6.5 3.4 13 0t13 0V7H0Z' fill='%23e35252'/%3E%3C/svg%3E");
+  opacity: .55;
+  animation: sparkWave 4.7s linear infinite reverse;
+}
+/* vaso vacío: sin superficie, para no fingir un dedo de bebida */
+.spark-bar > span[data-empty="true"]::before,
+.spark-bar > span[data-empty="true"]::after { display: none; }
+
+@keyframes sparkWave { to { background-position-x: -26px; } }
+
+/* ---- Hover: el vaso se levanta y la bebida se mueve ---- */
+.spark:hover .spark-bar { transform: translateY(-3px); }
+.spark:hover .spark-bar > span { animation: sparkSlosh 1.15s cubic-bezier(.36,.07,.19,.97); }
+.spark:hover .spark-bar > span::before { animation-duration: 1.15s; }
+.spark:hover .spark-bar > span::after  { animation-duration: 1.6s; }
+.spark:hover .spark-lbl { color: var(--usal-rojo-vitor); }
+
+@keyframes sparkSlosh {
+  0%   { transform: rotate(0deg)    translateX(0); }
+  18%  { transform: rotate(4.5deg)  translateX(-1.5px); }
+  42%  { transform: rotate(-3.2deg) translateX(1.2px); }
+  64%  { transform: rotate(1.9deg)  translateX(-.7px); }
+  84%  { transform: rotate(-.9deg)  translateX(.3px); }
+  100% { transform: rotate(0deg)    translateX(0); }
+}
+
+.spark-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--fg-3); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; transition: color 160ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spark-bar, .spark-bar > span { transition: none; }
+  .spark-bar > span::before, .spark-bar > span::after,
+  .spark:hover .spark-bar > span { animation: none; }
+  .spark:hover .spark-bar { transform: none; }
+}
 
 .save-indicator {
   font-size: 11px; color: var(--fg-3);
@@ -876,7 +1020,12 @@ html[data-theme="dark"] {
   --usal-azul-05: #15202f;
   --usal-azul-25: #24364f;
 }
-html[data-theme="dark"] .spark-bar { background: #2a2a2a; }
+html[data-theme="dark"] .spark-bar {
+  background: linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.015) 100%), #242424;
+}
+html[data-theme="dark"] .spark-bar::after {
+  background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.04));
+}
 html[data-theme="dark"] .plaza-chip .pc-state[data-s="en curso"] { background: #1f2e18; color: #b9d8a5; }
 html[data-theme="dark"] .status-apto { background: #332a10; color: #f1d99b; border-color: #5a4a20; }
 html[data-theme="dark"] .status-comp { background: #1a2815; color: #b9d8a5; border-color: #345028; }
@@ -1044,6 +1193,9 @@ kbd {
   .section { break-inside: avoid; }
   .sub { break-inside: avoid; border: 1px solid #999; }
   .section-progress > span, .sub-progress > span { background: #666 !important; }
+  /* Los vasitos se imprimen quietos y sin oleaje */
+  .spark-bar > span::before, .spark-bar > span::after { display: none !important; }
+  .spark-bar, .spark-bar > span { animation: none !important; transform: none !important; }
   .section[data-collapsed="true"] .section-body { max-height: none !important; opacity: 1 !important; }
   .section[data-collapsed="true"] .section-chevron { display: none; }
   a[href]:after { content: ""; }

@@ -17,28 +17,28 @@ const BAREMO = [
         { label: "Título propio >200 h", pts: 0.05 },
         { label: "Certificación de idioma C1 o superior", pts: 0.15 },
       ] },
-    { id: "1.2", title: "Contratos de investigación", max: 6.5, presets: [
-      { label: "Año de contrato predoctoral nacional (FPI/FPU)", pts: 0.75 },
-      { label: "Año de contrato predoctoral regional", pts: 0.675 },
-      { label: "Año de contrato predoctoral local/propio", pts: 0.6 },
-      { label: "Contrato Ramón y Cajal / Beatriz Galindo / Atrae (2 años)", pts: 3 },
-      { label: "Contrato Juan de la Cierva / Marie Curie (2 años)", pts: 2 },
-      { label: "Otro contrato postdoctoral (2 años)", pts: 1 },
-      { label: "Otro contrato de investigación (1 año TC)", pts: 0.1 },
+    { id: "1.2", title: "Contratos de investigación", max: 6.5,
+      note: "Predoc = art. 21 Ley de Ciencia · Postdoc = art. 22 y 23 · «Otros» = contratos o becas de proyectos",
+      presets: [
+      { label: "Contrato predoctoral nacional (FPI/FPU)", pts: 0.75, unitLabel: "años de contrato", step: 0.5 },
+      { label: "Contrato predoctoral regional", pts: 0.675, unitLabel: "años de contrato", step: 0.5 },
+      { label: "Contrato predoctoral local/propio", pts: 0.6, unitLabel: "años de contrato", step: 0.5 },
+      { label: "Contrato Ramón y Cajal / Beatriz Galindo / Atrae", pts: 3, per: 2, unitLabel: "años de contrato", step: 0.5 },
+      { label: "Contrato Juan de la Cierva / Marie Curie", pts: 2, per: 2, unitLabel: "años de contrato", step: 0.5 },
+      { label: "Otro contrato postdoctoral (art. 22-23)", pts: 1, per: 2, unitLabel: "años de contrato", step: 0.5 },
+      { label: "Otro contrato de investigación (beca/contrato de proyecto)", pts: 0.1, unitLabel: "años a tiempo completo", step: 0.5 },
     ] },
   ] },
   { id: "II", title: "Docencia", max: 11, subs: [
     { id: "2.1", title: "Experiencia docente en titulaciones oficiales", max: 6,
-      note: "1 pt/año con ≥180 h impartidas", presets: [
-      { label: "Año completo ≥180 h en centro público", pts: 1 },
-      { label: "Semestre ≈90 h", pts: 0.5 },
-      { label: "60 h impartidas", pts: 0.33 },
-      { label: "Año completo en centro privado/adscrito", pts: 0.5 },
+      note: "1 pt/año con ≥180 h impartidas · las dedicaciones inferiores se prorratean", presets: [
+      { label: "Docencia en centro público", pts: 1, per: 180, unitLabel: "horas impartidas" },
+      { label: "Docencia en centro privado/adscrito", pts: 0.5, per: 180, unitLabel: "horas impartidas" },
     ] },
     { id: "2.2", title: "Formación a lo largo de la vida / REA", max: 1.5, presets: [
-      { label: "10 h de curso docente impartido", pts: 0.1 },
-      { label: "Recurso educativo abierto (REA)", pts: 0.1 },
-      { label: "100 h en títulos propios / MOOC", pts: 0.1 },
+      { label: "Curso docente impartido", pts: 0.1, per: 10, unitLabel: "horas impartidas" },
+      { label: "Recurso educativo abierto (REA)", pts: 0.1, unitLabel: "REA creados" },
+      { label: "Títulos propios / MOOC", pts: 0.1, per: 100, unitLabel: "horas" },
     ] },
     { id: "2.3", title: "Calidad de la actividad docente", max: 1, presets: [
       { label: "Evaluación Docentia «Excelente»", pts: 1 },
@@ -48,28 +48,29 @@ const BAREMO = [
       { label: "Encuestas docentes media >3,5/5 (5 años)", pts: 0.2 },
     ] },
     { id: "2.4", title: "Proyectos e innovación docente", max: 1.5, presets: [
-      { label: "Participación en proyecto de innovación docente", pts: 0.1 },
-      { label: "50 h de formación docente recibida", pts: 0.1 },
+      { label: "Participación en proyecto de innovación docente", pts: 0.1, unitLabel: "proyectos" },
+      { label: "Formación docente recibida", pts: 0.1, per: 50, unitLabel: "horas de formación" },
       { label: "Publicación docente (autor único / coord.)", pts: 0.2 },
       { label: "Publicación docente (coautor / capítulo)", pts: 0.1 },
       { label: "Conferencia invitada en congreso docente", pts: 0.2 },
       { label: "Comunicación en congreso docente", pts: 0.1 },
     ] },
-    { id: "2.5", title: "Tutorización docente", max: 1, presets: [
-      { label: "10 TFG o TFM dirigidos", pts: 0.1 },
-      { label: "Tutorización de 1 investigador predoctoral", pts: 0.1 },
-      { label: "Tutorización de alumno con beca de colaboración", pts: 0.05 },
-      { label: "Coordinación de prácticas externas (1 curso)", pts: 0.1 },
-      { label: "Tutor académico de prácticas (1 curso)", pts: 0.02 },
+    { id: "2.5", title: "Tutorización docente", max: 1,
+      note: "TFG/TFM: 0,1 pts por cada 10 dirigidos, prorrateado · máx. 10 por año", presets: [
+      { label: "TFG o TFM dirigidos", pts: 0.1, per: 10, unitLabel: "TFG/TFM dirigidos" },
+      { label: "Tutorización de investigador predoctoral", pts: 0.1, unitLabel: "investigadores" },
+      { label: "Tutorización de alumno con beca de colaboración", pts: 0.05, unitLabel: "alumnos" },
+      { label: "Coordinación de prácticas externas", pts: 0.1, unitLabel: "cursos" },
+      { label: "Tutor académico de prácticas", pts: 0.02, unitLabel: "cursos" },
     ] },
   ] },
   { id: "III", title: "Investigación", max: 11, subs: [
     { id: "3.1", title: "Proyectos competitivos (participación)", max: 1.5,
-      note: "Puntos por cada 3 años de participación", presets: [
-      { label: "Proyecto europeo / internacional (3 años)", pts: 0.5 },
-      { label: "Proyecto nacional (3 años)", pts: 0.3 },
-      { label: "Proyecto regional (3 años)", pts: 0.2 },
-      { label: "Proyecto local / otro (3 años)", pts: 0.05 },
+      note: "Puntos por cada 3 años de participación · se prorratea si la duración es menor", presets: [
+      { label: "Proyecto europeo / internacional", pts: 0.5, per: 3, unitLabel: "años de participación", step: 0.5 },
+      { label: "Proyecto nacional", pts: 0.3, per: 3, unitLabel: "años de participación", step: 0.5 },
+      { label: "Proyecto regional", pts: 0.2, per: 3, unitLabel: "años de participación", step: 0.5 },
+      { label: "Proyecto local / otro", pts: 0.05, per: 3, unitLabel: "años de participación", step: 0.5 },
     ] },
     { id: "3.2", title: "Publicaciones científicas", max: 6,
       note: "Suma máxima C+D = 2 pts. La clasificación A/B/C/D la determina la comisión de cada plaza.",
@@ -92,27 +93,24 @@ const BAREMO = [
     { id: "3.4", title: "Sexenios de investigación / transferencia", max: 0.25,
       presets: [ { label: "Sexenio reconocido", pts: 0.25 } ] },
     { id: "3.5", title: "Estancias en universidades y centros", max: 2,
-      note: "0,2 pts por mes (mín. 1 mes)", presets: [
-      { label: "1 mes de estancia", pts: 0.2 },
-      { label: "3 meses de estancia", pts: 0.6 },
-      { label: "6 meses de estancia", pts: 1.2 },
-      { label: "10 meses de estancia (máx.)", pts: 2 },
+      note: "PAD: hasta 0,2 pts por mes, ponderado si la duración es inferior", presets: [
+      { label: "Estancia de investigación", pts: 0.2, unitLabel: "meses de estancia", step: 0.5 },
     ] },
   ] },
   { id: "IV", title: "Liderazgo", max: 1, subs: [
     { id: "4.1", title: "Dirección de equipos / proyectos", max: 0.2, presets: [
-      { label: "IP proyecto europeo (3 años)", pts: 0.3 },
-      { label: "IP proyecto nacional (3 años)", pts: 0.2 },
-      { label: "IP proyecto regional (3 años)", pts: 0.1 },
-      { label: "Dirección proyecto innovación docente", pts: 0.1 },
+      { label: "IP proyecto europeo", pts: 0.3, per: 3, unitLabel: "años como IP", step: 0.5 },
+      { label: "IP proyecto nacional", pts: 0.2, per: 3, unitLabel: "años como IP", step: 0.5 },
+      { label: "IP proyecto regional", pts: 0.1, per: 3, unitLabel: "años como IP", step: 0.5 },
+      { label: "Dirección proyecto innovación docente", pts: 0.1, unitLabel: "proyectos" },
     ] },
     { id: "4.2", title: "Dirección de tesis doctorales", max: 0.2,
-      presets: [ { label: "Tesis doctoral dirigida (finalizada)", pts: 0.1 } ] },
+      presets: [ { label: "Tesis doctoral dirigida (finalizada)", pts: 0.1, unitLabel: "tesis dirigidas" } ] },
     { id: "4.3", title: "Cargos de dirección y gestión", max: 0.1, presets: [
-      { label: "Año Vicerrector / Decano / Director Dpto.", pts: 0.2 },
-      { label: "Año Secretario / Vicedecano / Coord. Grado o Máster", pts: 0.1 },
-      { label: "Año Coord. prácticas o Erasmus", pts: 0.05 },
-      { label: "Año en órgano colegiado relevante", pts: 0.05 },
+      { label: "Vicerrector / Decano / Director Dpto.", pts: 0.2, unitLabel: "años en el cargo", step: 0.5 },
+      { label: "Secretario / Vicedecano / Coord. Grado o Máster", pts: 0.1, unitLabel: "años en el cargo", step: 0.5 },
+      { label: "Coord. prácticas o Erasmus", pts: 0.05, unitLabel: "años en el cargo", step: 0.5 },
+      { label: "Órgano colegiado relevante", pts: 0.05, unitLabel: "años", step: 0.5 },
     ] },
     { id: "4.4", title: "Responsabilidad en órganos científicos", max: 0.1, presets: [
       { label: "Año en consejo editorial / sociedad científica", pts: 0.1 },
@@ -137,9 +135,10 @@ const BAREMO = [
   { id: "VI", title: "Méritos preferentes", max: 8,
     note: "Hasta 2 pts base + 6 pts si tienes acreditación ANECA/ACCUA (D.T. 3ª LOSU, hasta 12/04/2027)",
     subs: [
-    { id: "6.1", title: "Relación previa como PDI en universidad pública", max: 2, presets: [
-      { label: "Año a tiempo completo", pts: 1 },
-      { label: "Año a tiempo parcial (asociado/sustituto/visitante)", pts: 0.5 },
+    { id: "6.1", title: "Relación previa como PDI en universidad pública", max: 2,
+      note: "No cuentan los contratos ni becas de investigación · se prorratea si dura menos de un año", presets: [
+      { label: "PDI a tiempo completo", pts: 1, unitLabel: "años de contrato", step: 0.5 },
+      { label: "PDI a tiempo parcial (asociado/sustituto/visitante)", pts: 0.5, unitLabel: "años de contrato", step: 0.5 },
     ] },
     { id: "6.3", title: "Acreditación ANECA/ACCUA a PAD o superior", max: 6,
       note: "Solo marcar si dispones de acreditación vigente",
@@ -225,6 +224,8 @@ let state = {
 const uid = () => Math.random().toString(36).slice(2, 10);
 const fmt = n => (Math.round(n * 1000) / 1000).toFixed(2).replace(".", ",");
 const fmtMax = n => String(Math.round(n * 100) / 100).replace(".", ",");
+// Cantidades: enteras sin decimales ("14"), fraccionarias con coma ("1,5")
+const fmtQty = n => String(Math.round(n * 100) / 100).replace(".", ",");
 function relTime(ts) {
   const d = Date.now() - ts;
   const s = Math.floor(d / 1000);
@@ -418,8 +419,8 @@ function renderSub(sub) {
         : `<ul class="items">${items.map(it => `
             <li class="item" data-id="${it.id}">
               <div class="item-label">
-                <div class="lbl">${escapeHtml(it.label)}</div>
-                <div class="meta">${relTime(it.ts)}${it.notes ? " · " + escapeHtml(it.notes) : ""}</div>
+                <div class="lbl">${escapeHtml(it.label)}${itemQtyBadge(it)}</div>
+                <div class="meta">${relTime(it.ts)}${itemQtyDetail(it)}${it.notes ? " · " + escapeHtml(it.notes) : ""}</div>
               </div>
               <div class="item-pts">${fmt(+it.pts)}</div>
               <button class="item-del" data-del="${it.id}" aria-label="Eliminar mérito">${icon.trash}</button>
@@ -432,15 +433,42 @@ function renderSub(sub) {
   `;
 }
 
+/* Distintivo "×N" junto al título del mérito, con la unidad real cuando la hay. */
+function itemQtyBadge(it) {
+  const q = it.qty != null ? +it.qty : 1;
+  if (q === 1 && !it.unitLabel) return "";
+  const u = it.unitLabel ? " " + escapeHtml(it.unitLabel) : "";
+  return `<span class="item-qty">${fmtQty(q)}${u}</span>`;
+}
+/* Desglose auditable: "14 ÷ 10 × 0,10" para poder rehacer la cuenta a mano. */
+function itemQtyDetail(it) {
+  if (it.unit == null) return "";
+  const q = it.qty != null ? +it.qty : 1;
+  const per = it.per != null ? +it.per : 1;
+  if (q === 1 && per === 1) return "";
+  return per === 1
+    ? ` · ${fmtQty(q)} × ${fmt(it.unit)}`
+    : ` · ${fmtQty(q)} ÷ ${per} × ${fmt(it.unit)}`;
+}
+
 function renderAddForm(sub) {
   return `
     <form class="add-form" data-sub="${sub.id}" autocomplete="off">
       <span class="af-label">Plantilla (opcional)</span>
       <div class="presets">
         ${sub.presets.map((p, i) => `
-          <button type="button" class="preset-chip" data-i="${i}">
+          <button type="button" class="preset-chip" data-i="${i}" aria-pressed="false">
             ${escapeHtml(p.label)} <strong>${fmt(p.pts)}</strong>
           </button>`).join("")}
+      </div>
+      <div class="af-qty" hidden>
+        <span class="af-qty-lbl">Cantidad</span>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn" data-d="-1" aria-label="Restar uno">−</button>
+          <input class="qty-input" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Cantidad">
+          <button type="button" class="qty-btn" data-d="1" aria-label="Sumar uno">+</button>
+        </div>
+        <span class="af-qty-calc" aria-live="polite"></span>
       </div>
       <div class="af-fields">
         <input class="input af-lbl" name="lbl" placeholder="Descripción del mérito…" required autofocus>
@@ -473,19 +501,79 @@ function wireSubs() {
     const lbl = f.querySelector(".af-lbl");
     const pts = f.querySelector(".af-pts");
     const notes = f.querySelector(".af-notes");
-    f.querySelectorAll(".preset-chip").forEach(c => {
+    const qtyRow = f.querySelector(".af-qty");
+    const qtyLbl = f.querySelector(".af-qty-lbl");
+    const qtyInput = f.querySelector(".qty-input");
+    const qtyCalc = f.querySelector(".af-qty-calc");
+    const chips = [...f.querySelectorAll(".preset-chip")];
+
+    // Plantilla activa: mientras lo esté, los puntos los calcula la app
+    // (cantidad × puntuación oficial) y el usuario no toca el número del baremo.
+    let active = null;
+
+    function readQty() {
+      const n = parseFloat((qtyInput.value || "").replace(",", "."));
+      return isFinite(n) && n > 0 ? n : 1;
+    }
+    function syncQty() {
+      if (!active) return;
+      const n = readQty();
+      // El baremo prorratea las cantidades incompletas (Consejo de Gobierno 18/12/2025:
+      // "reduciéndose proporcionalmente… en caso de que no se alcance el número 10").
+      const per = active.per || 1;
+      const total = Math.round((n / per) * active.pts * 1000) / 1000;
+      pts.value = fmt(total);
+      qtyCalc.textContent = per === 1
+        ? `${fmtQty(n)} × ${fmt(active.pts)} = ${fmt(total)}`
+        : `${fmtQty(n)} ÷ ${per} × ${fmt(active.pts)} = ${fmt(total)}`;
+    }
+    function clearPreset() {
+      active = null;
+      chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+      qtyRow.hidden = true;
+      qtyCalc.textContent = "";
+    }
+
+    chips.forEach(c => {
       c.addEventListener("click", () => {
-        const p = sub.presets[+c.dataset.i];
-        lbl.value = p.label; pts.value = fmt(p.pts); pts.focus(); pts.select();
+        active = sub.presets[+c.dataset.i];
+        chips.forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+        lbl.value = active.label;
+        qtyRow.hidden = false;
+        qtyLbl.textContent = active.unitLabel || "Cantidad";
+        qtyInput.step = active.step || 1;
+        qtyInput.value = active.per || 1;
+        syncQty();
+        qtyInput.focus(); qtyInput.select();
       });
     });
+    qtyInput.addEventListener("input", syncQty);
+    f.querySelectorAll(".qty-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const stepBy = (active && active.step) || 1;
+        const next = readQty() + (+b.dataset.d) * stepBy;
+        qtyInput.value = fmtQty(Math.max(stepBy, Math.round(next * 100) / 100)).replace(",", ".");
+        syncQty(); qtyInput.focus();
+      });
+    });
+    // Escribir los puntos a mano desvincula la plantilla (entrada libre).
+    pts.addEventListener("input", () => {
+      if (active && document.activeElement === pts) clearPreset();
+    });
+
     f.querySelector(".af-cancel").addEventListener("click", () => { state.openForm = null; renderSections(); });
     f.addEventListener("submit", e => {
       e.preventDefault();
       const lv = lbl.value.trim();
       const pv = parseFloat((pts.value || "").replace(",", "."));
       if (!lv || isNaN(pv)) return;
-      addItem(subId, { label: lv, pts: pv, notes: notes.value.trim() });
+      addItem(subId, {
+        label: lv, pts: pv, notes: notes.value.trim(),
+        qty: active ? readQty() : 1,
+        unit: active ? active.pts : null,
+        per: active ? (active.per || 1) : 1,
+        unitLabel: active ? (active.unitLabel || "") : "",
+      });
     });
     f.addEventListener("keydown", e => { if (e.key === "Escape") { state.openForm = null; renderSections(); } });
     setTimeout(() => lbl.focus(), 30);
@@ -496,6 +584,12 @@ function wireSubs() {
 let lastDeleted = null;
 function addItem(subId, data) {
   const it = { id: uid(), label: data.label, pts: +data.pts, notes: data.notes || "", ts: Date.now() };
+  // Trazabilidad: guardamos cuántas unidades y a qué puntuación oficial cada una,
+  // para poder auditar de dónde sale el total. Sólo si aporta algo.
+  if (data.qty != null && +data.qty !== 1) it.qty = +data.qty;
+  if (data.unit != null) it.unit = +data.unit;
+  if (data.per != null && +data.per !== 1) it.per = +data.per;
+  if (data.unitLabel) it.unitLabel = data.unitLabel;
   (state.items[subId] ||= []).push(it);
   state.openForm = null;
   saveState(); renderAll();
@@ -551,7 +645,7 @@ function renderSummary() {
     const t = bySection[sec.id] || 0;
     const h = Math.min(100, (t / sec.max) * 100);
     return `<div class="spark" title="${sec.id} — ${fmt(t)} / ${fmtMax(sec.max)}">
-        <div class="spark-bar"><span style="height:${h}%"></span></div>
+        <div class="spark-bar"><span data-empty="${h <= 0}" style="height:${h}%"></span></div>
         <div class="spark-lbl">${sec.id}</div></div>`;
   }).join("");
 }
@@ -956,7 +1050,7 @@ function _csvEscape(v) {
 }
 
 function exportCSV() {
-  const rows = [["Apartado", "Subapartado", "Código", "Mérito", "Puntos", "Notas", "Añadido"]];
+  const rows = [["Apartado", "Subapartado", "Código", "Mérito", "Cantidad", "Puntos/unidad", "Puntos", "Notas", "Añadido"]];
   for (const sec of BAREMO) {
     for (const sub of sec.subs) {
       const items = state.items[sub.id] || [];
@@ -966,6 +1060,8 @@ function exportCSV() {
           sub.title,
           sub.id,
           it.label,
+          it.qty || 1,
+          it.unit != null ? fmt(it.unit) : "",
           fmt(+it.pts),
           it.notes || "",
           it.ts ? new Date(it.ts).toISOString().slice(0, 10) : "",
