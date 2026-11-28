@@ -47,13 +47,21 @@ const BAREMO = [
       { label: "Encuestas docentes media >4/5 (5 años)", pts: 0.4 },
       { label: "Encuestas docentes media >3,5/5 (5 años)", pts: 0.2 },
     ] },
-    { id: "2.4", title: "Proyectos e innovación docente", max: 1.5, presets: [
-      { label: "Participación en proyecto de innovación docente", pts: 0.1, unitLabel: "proyectos" },
-      { label: "Formación docente recibida", pts: 0.1, per: 50, unitLabel: "horas de formación" },
-      { label: "Publicación docente (autor único / coord.)", pts: 0.2 },
-      { label: "Publicación docente (coautor / capítulo)", pts: 0.1 },
-      { label: "Conferencia invitada en congreso docente", pts: 0.2 },
-      { label: "Comunicación en congreso docente", pts: 0.1 },
+    { id: "2.4", title: "Proyectos e innovación docente", max: 1.5,
+      note: "Topes para PAD por ítem: proyectos de innovación 0,7; formación recibida 0,3 (0,1 cada 50 h); publicaciones docentes 0,3; congresos docentes 0,2",
+      caps: {
+        proyectos: { label: "Proyectos de innovación docente", max: 0.7 },
+        formacion: { label: "Formación docente recibida", max: 0.3 },
+        publicaciones: { label: "Publicaciones docentes", max: 0.3 },
+        congresos: { label: "Congresos docentes", max: 0.2 },
+      },
+      presets: [
+      { label: "Participación en proyecto de innovación docente", pts: 0.1, unitLabel: "proyectos", cap: "proyectos" },
+      { label: "Formación docente recibida", pts: 0.1, per: 50, unitLabel: "horas de formación", cap: "formacion" },
+      { label: "Publicación docente (autor único / coord.)", pts: 0.2, cap: "publicaciones" },
+      { label: "Publicación docente (coautor / capítulo)", pts: 0.1, cap: "publicaciones" },
+      { label: "Conferencia invitada en congreso docente", pts: 0.2, cap: "congresos" },
+      { label: "Comunicación en congreso docente", pts: 0.1, cap: "congresos" },
     ] },
     { id: "2.5", title: "Tutorización docente", max: 1,
       note: "TFG/TFM: 0,1 pts por cada 10 dirigidos, prorrateado · máx. 10 por año", presets: [
@@ -287,10 +295,34 @@ function subTotalRaw(subId) {
   const arr = state.items[subId] || [];
   return arr.reduce((a, b) => a + (+b.pts || 0), 0);
 }
+/* Tope de cada ítem dentro del subapartado (2.4 en PAD). Los méritos guardados antes
+   de que existiera `cap` se reconocen por el título de su plantilla. */
+function itemCap(sub, it) {
+  if (!sub.caps) return null;
+  if (it.cap && sub.caps[it.cap]) return it.cap;
+  const p = sub.presets.find(p => p.label === it.label);
+  return p && p.cap ? p.cap : null;
+}
 function subTotal(sub) {
   const raw = subTotalRaw(sub.id);
-  const effective = Math.min(raw, sub.max);
-  return { raw, effective, max: sub.max, warn: raw > sub.max + 0.0001 };
+  let counted = raw;
+  const capped = [];
+  if (sub.caps) {
+    const sums = {};
+    counted = 0;
+    for (const it of state.items[sub.id] || []) {
+      const c = itemCap(sub, it);
+      if (c) sums[c] = (sums[c] || 0) + (+it.pts || 0);
+      else counted += +it.pts || 0;
+    }
+    for (const [c, sum] of Object.entries(sums)) {
+      const { label, max } = sub.caps[c];
+      counted += Math.min(sum, max);
+      if (sum > max + 0.0001) capped.push({ label, max, excess: sum - max });
+    }
+  }
+  const effective = Math.min(counted, sub.max);
+  return { raw, effective, max: sub.max, warn: counted > sub.max + 0.0001, excess: counted - sub.max, capped };
 }
 function grandTotal() {
   let total = 0;
@@ -380,9 +412,8 @@ function renderSections() {
 
 function renderSub(sub) {
   const items = state.items[sub.id] || [];
-  const { raw, effective, warn } = subTotal(sub);
+  const { effective, warn, excess, capped } = subTotal(sub);
   const pct = Math.min(100, (effective / sub.max) * 100);
-  const excess = raw - sub.max;
 
   let cdWarn = "";
   if (sub.id === "3.2") {
@@ -412,6 +443,7 @@ function renderSub(sub) {
       </div>
       <div class="sub-progress"><span style="width:${pct}%"></span></div>
       ${warn ? `<span class="sub-warn">${icon.warn} Excede el máximo en ${fmt(excess)} pts</span>` : ""}
+      ${capped.map(c => `<span class="sub-warn">${icon.warn} ${escapeHtml(c.label)}: tope ${fmt(c.max)} pts (exceso ${fmt(c.excess)})</span>`).join("")}
       ${cdWarn}
       ${ctxNote}
       ${items.length === 0
@@ -573,6 +605,7 @@ function wireSubs() {
         unit: active ? active.pts : null,
         per: active ? (active.per || 1) : 1,
         unitLabel: active ? (active.unitLabel || "") : "",
+        cap: active ? active.cap : null,
       });
     });
     f.addEventListener("keydown", e => { if (e.key === "Escape") { state.openForm = null; renderSections(); } });
@@ -590,6 +623,7 @@ function addItem(subId, data) {
   if (data.unit != null) it.unit = +data.unit;
   if (data.per != null && +data.per !== 1) it.per = +data.per;
   if (data.unitLabel) it.unitLabel = data.unitLabel;
+  if (data.cap) it.cap = data.cap;
   (state.items[subId] ||= []).push(it);
   state.openForm = null;
   saveState(); renderAll();
