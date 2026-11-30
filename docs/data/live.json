@@ -1,8 +1,35 @@
 {
  "fuente": "https://www.usal.es/node/26003",
- "actualizado": "2026-07-30 11:22:34",
- "total": 11,
+ "actualizado": "2026-11-30 16:41:23",
+ "total": 12,
  "positions": [
+  {
+   "ref": "2026DLDMD15",
+   "fecha": "2026-11",
+   "estado": "en curso",
+   "bocyl": "https://bocyl.jcyl.es/boletines/2026/11/06/pdf/BOCYL-D-06112026-215-19.pdf",
+   "resolucion": "3 de noviembre de 2026",
+   "resumen": "por reducciones docente, creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones, y de transformación de plazas de profesor asociado",
+   "desc": "RESOLUCIÓN de 3 de noviembre de 2026 (BOCYL núm 215, de 6 de noviembre) Convocatoria 2026DLDMD15 (por reducciones docente, creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones, y de transformación de plazas de profesor asociado)"
+  },
+  {
+   "ref": "2026DLDMD13",
+   "fecha": "2026-10",
+   "estado": "en curso",
+   "bocyl": "https://bocyl.jcyl.es/boletines/2026/10/06/pdf/BOCYL-D-06102026-194-15.pdf",
+   "resolucion": "2 de octubre de 2026",
+   "resumen": "creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones, y de transformación de plazas de profesor asociado",
+   "desc": "RESOLUCIÓN de 2 de octubre de 2026 (BOCYL núm 194, de 6 de octubre) Convocatoria 2026DLDMD13 (creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones, y de transformación de plazas de profesor asociado)"
+  },
+  {
+   "ref": "2026DLDMD11",
+   "fecha": "2026-09",
+   "estado": "en curso",
+   "bocyl": "https://bocyl.jcyl.es/boletines/2026/09/17/pdf/BOCYL-D-17092026-181-15.pdf",
+   "resolucion": "14 de septiembre de 2026",
+   "resumen": "creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones, y de transformación de plazas de profesor asociado",
+   "desc": "RESOLUCIÓN de 14 de septiembre de 2026 (BOCYL núm 181, de 17 de septiembre) Convocatoria 2026DLDMD11 (creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones, y de transformación de plazas de profesor asociado)"
+  },
   {
    "ref": "2026DLDMD9",
    "fecha": "2026-07",
@@ -49,15 +76,6 @@
    "desc": "RESOLUCIÓN de 10 de marzo de 2026 (BOCYL núm 50, de 13 de marzo) Convocatoria 2026DLDMD1 (transformación plazas profesor asociado y otras figuras no permanentes, creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones, y de reducciones docen"
   },
   {
-   "ref": "2025DLDMD31",
-   "fecha": "2025-12",
-   "estado": "en curso",
-   "bocyl": "https://bocyl.jcyl.es/boletines/2025/12/09/pdf/BOCYL-D-09122025-9.pdf",
-   "resolucion": "1 de diciembre de 2025",
-   "resumen": "creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones",
-   "desc": "RESOLUCIÓN de 1 de diciembre de 2025 (BOCYL núm 236, de 9 de diciembre) Convocatoria 2025DLDMD31 (creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones)"
-  },
-  {
    "ref": "2025DLDMD30",
    "fecha": "2025-11",
    "estado": "en curso",
@@ -74,15 +92,6 @@
    "resolucion": "1 de octubre de 2025",
    "resumen": "creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones",
    "desc": "RESOLUCIÓN de 1 de octubre de 2025 (BOCYL núm 194, de 8 de octubre) Convocatoria 2025DLDMD29 (creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones)"
-  },
-  {
-   "ref": "2025DLDMD24",
-   "fecha": "2025-09",
-   "estado": "en curso",
-   "bocyl": "https://bocyl.jcyl.es/boletines/2025/09/17/pdf/BOCYL-D-17092025-7.pdf",
-   "resolucion": "10 de septiembre de 2025",
-   "resumen": "transformación plazas profesor asociado y otras figuras no permanentes, creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones",
-   "desc": "RESOLUCIÓN de 10 de septiembre de 2025 (BOCYL núm 179, de 17 de septiembre) Convocatoria 2025DLDMD24 (transformación plazas profesor asociado y otras figuras no permanentes, creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones)"
   },
   {
    "ref": "2025DLDMD19",
@@ -103,5 +112,5 @@
    "desc": "RESOLUCIÓN de 11 de marzo de 2025 (BOCYL núm 54, de 19 de marzo) Convocatoria 2025DLDMD10 (transformación plazas profesor asociado y otras figuras no permanentes, creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones y reducciones docentes)"
   }
  ],
- "generadoEn": "2026-07-30 11:23:05"
+ "generadoEn": "2026-11-30 16:43:08"
 }

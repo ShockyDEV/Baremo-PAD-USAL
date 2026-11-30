@@ -1,15 +1,16 @@
 {
  "_meta": {
   "fuente": "USAL · áreas oficiales por departamento + BOCYL (DB#### y fechas)",
-  "actualizado": "2026-07-30 11:23:05",
-  "areas_total": 175,
-  "departamentos_total": 59,
-  "departamentos_con_plaza_abierta": 59,
-  "bocyl_plazas_total": 186,
-  "pdfs_procesados": 11,
+  "actualizado": "2026-11-30 16:43:08",
+  "areas_total": 177,
+  "departamentos_total": 60,
+  "departamentos_con_plaza_abierta": 60,
+  "bocyl_plazas_total": 190,
+  "pdfs_procesados": 12,
   "departamentos_no_oficiales": [
    "Construcicón y Agronomía",
-   "Filología Alemana"
+   "Filología Alemana",
+   "Filología Clásico e Indoeuropeo"
   ]
  },
  "ramas": [
@@ -66,9 +67,9 @@
        "nombre": "Filología francesa",
        "plaza": {
         "ref": "DB1608",
-        "fecha": "2026-04",
+        "fecha": "2026-11",
         "estado": "en curso",
-        "convocatoria": "2026DLDMD3"
+        "convocatoria": "2026DLDMD15"
        }
       }
      ]
@@ -128,6 +129,17 @@
        "plaza": null
       },
       {
+       "id": "estudios-de-asia-oriental",
+       "nombre": "Estudios de Asia Oriental",
+       "no_oficial": true,
+       "plaza": {
+        "ref": "DB1747",
+        "fecha": "2026-10",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD13"
+       }
+      },
+      {
        "id": "estudios-de-asia-oriental--estudios-coreanos",
        "nombre": "Estudios de Asia Oriental (Estudios Coreanos)",
        "no_oficial": true,
@@ -155,20 +167,20 @@
        "id": "filosofia",
        "nombre": "Filosofía",
        "plaza": {
-        "ref": "DB7723",
-        "fecha": "2025-09",
+        "ref": "DB7726",
+        "fecha": "2026-09",
         "estado": "en curso",
-        "convocatoria": "2025DLDMD24"
+        "convocatoria": "2026DLDMD11"
        }
       },
       {
        "id": "logica-y-filosofia-de-la-ciencia",
        "nombre": "Lógica y filosofía de la ciencia",
        "plaza": {
-        "ref": "DB7725",
-        "fecha": "2026-03",
+        "ref": "DB7727",
+        "fecha": "2026-09",
         "estado": "en curso",
-        "convocatoria": "2026DLDMD1"
+        "convocatoria": "2026DLDMD11"
        }
       }
      ]
@@ -215,7 +227,12 @@
       {
        "id": "dibujo",
        "nombre": "Dibujo",
-       "plaza": null
+       "plaza": {
+        "ref": "DB2459",
+        "fecha": "2026-09",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD11"
+       }
       },
       {
        "id": "escultura",
@@ -241,10 +258,10 @@
        "id": "pintura",
        "nombre": "Pintura",
        "plaza": {
-        "ref": "DB2453",
-        "fecha": "2026-05",
+        "ref": "DB2456",
+        "fecha": "2026-10",
         "estado": "en curso",
-        "convocatoria": "2026DLDMD4"
+        "convocatoria": "2026DLDMD13"
        }
       }
      ]
@@ -269,10 +286,10 @@
        "id": "estudios-arabes-e-islamicos",
        "nombre": "Estudios árabes e islámicos",
        "plaza": {
-        "ref": "DB2858",
-        "fecha": "2026-03",
+        "ref": "DB2864",
+        "fecha": "2026-11",
         "estado": "en curso",
-        "convocatoria": "2026DLDMD1"
+        "convocatoria": "2026DLDMD15"
        }
       },
       {
@@ -298,12 +315,7 @@
       {
        "id": "filologia-vasca",
        "nombre": "Filología vasca",
-       "plaza": {
-        "ref": "DB2848",
-        "fecha": "2025-12",
-        "estado": "en curso",
-        "convocatoria": "2025DLDMD31"
-       }
+       "plaza": null
       },
       {
        "id": "lengua-espanola",
@@ -945,10 +957,10 @@
        "id": "enfermeria",
        "nombre": "Enfermería",
        "plaza": {
-        "ref": "DB7920",
-        "fecha": "2026-05",
+        "ref": "DB7921",
+        "fecha": "2026-11",
         "estado": "en curso",
-        "convocatoria": "2026DLDMD4"
+        "convocatoria": "2026DLDMD15"
        }
       }
      ]
@@ -1051,9 +1063,9 @@
        "nombre": "Organización de empresas",
        "plaza": {
         "ref": "DB7528",
-        "fecha": "2025-12",
+        "fecha": "2025-03",
         "estado": "en curso",
-        "convocatoria": "2025DLDMD31"
+        "convocatoria": "2025DLDMD10"
        }
       }
      ]
@@ -1128,12 +1140,7 @@
       {
        "id": "derecho-internacional-privado",
        "nombre": "Derecho internacional privado",
-       "plaza": {
-        "ref": "DB0720",
-        "fecha": "2025-09",
-        "estado": "en curso",
-        "convocatoria": "2025DLDMD24"
-       }
+       "plaza": null
       },
       {
        "id": "derecho-mercantil",
@@ -1251,10 +1258,10 @@
        "id": "didactica-de-la-matematica",
        "nombre": "Didáctica de la matemática",
        "plaza": {
-        "ref": "DB1016",
-        "fecha": "2025-09",
+        "ref": "DB1015",
+        "fecha": "2025-03",
         "estado": "en curso",
-        "convocatoria": "2025DLDMD24"
+        "convocatoria": "2025DLDMD10"
        }
       },
       {
@@ -1479,9 +1486,9 @@
        "nombre": "Psicología social",
        "plaza": {
         "ref": "DB5720",
-        "fecha": "2026-04",
+        "fecha": "2026-11",
         "estado": "en curso",
-        "convocatoria": "2026DLDMD3"
+        "convocatoria": "2026DLDMD15"
        }
       }
      ]
@@ -1562,6 +1569,23 @@
         "fecha": "2026-07",
         "estado": "en curso",
         "convocatoria": "2026DLDMD9"
+       }
+      }
+     ]
+    },
+    {
+     "id": "filologia-clasico-e-indoeuropeo",
+     "nombre": "Filología Clásico e Indoeuropeo",
+     "oficial": false,
+     "areas": [
+      {
+       "id": "filologia-griega",
+       "nombre": "Filología Griega",
+       "plaza": {
+        "ref": "DB8411",
+        "fecha": "2026-10",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD13"
        }
       }
      ]
@@ -1720,7 +1744,12 @@
       {
        "id": "maquinas-y-motores-termicos",
        "nombre": "Máquinas y motores térmicos",
-       "plaza": null
+       "plaza": {
+        "ref": "DB7113",
+        "fecha": "2026-09",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD11"
+       }
       },
       {
        "id": "mecanica-de-fluidos",
@@ -1765,5 +1794,5 @@
    ]
   }
  ],
- "generadoEn": "2026-07-30 11:23:05"
+ "generadoEn": "2026-11-30 16:43:08"
 }
