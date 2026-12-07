@@ -1,13 +1,14 @@
 {
  "_meta": {
   "fuente": "USAL · áreas oficiales por departamento + BOCYL (DB#### y fechas)",
-  "actualizado": "2026-11-30 16:43:08",
-  "areas_total": 177,
-  "departamentos_total": 60,
-  "departamentos_con_plaza_abierta": 60,
-  "bocyl_plazas_total": 190,
-  "pdfs_procesados": 12,
+  "actualizado": "2026-12-07 16:46:00",
+  "areas_total": 179,
+  "departamentos_total": 61,
+  "departamentos_con_plaza_abierta": 61,
+  "bocyl_plazas_total": 192,
+  "pdfs_procesados": 13,
   "departamentos_no_oficiales": [
+   "Administración y Economía de la Empesa",
    "Construcicón y Agronomía",
    "Filología Alemana",
    "Filología Clásico e Indoeuropeo"
@@ -1540,6 +1541,33 @@
      ]
     },
     {
+     "id": "administracion-y-economia-de-la-empesa",
+     "nombre": "Administración y Economía de la Empesa",
+     "oficial": false,
+     "areas": [
+      {
+       "id": "economia-financiera-y-contabilidad",
+       "nombre": "Economía Financiera y Contabilidad",
+       "plaza": {
+        "ref": "DB7530",
+        "fecha": "2026-12",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD17"
+       }
+      },
+      {
+       "id": "organizacion-de-empresas",
+       "nombre": "Organización de Empresas",
+       "plaza": {
+        "ref": "DB7531",
+        "fecha": "2026-12",
+        "estado": "en curso",
+        "convocatoria": "2026DLDMD17"
+       }
+      }
+     ]
+    },
+    {
      "id": "construcicon-y-agronomia",
      "nombre": "Construcicón y Agronomía",
      "oficial": false,
@@ -1794,5 +1822,5 @@
    ]
   }
  ],
- "generadoEn": "2026-11-30 16:43:08"
+ "generadoEn": "2026-12-07 16:46:00"
 }

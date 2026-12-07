@@ -1,8 +1,17 @@
 {
  "fuente": "https://www.usal.es/node/26003",
- "actualizado": "2026-11-30 16:41:23",
- "total": 12,
+ "actualizado": "2026-12-07 16:44:30",
+ "total": 13,
  "positions": [
+  {
+   "ref": "2026DLDMD17",
+   "fecha": "2026-12",
+   "estado": "en curso",
+   "bocyl": "https://bocyl.jcyl.es/boletines/2026/12/03/pdf/BOCYL-D-03122026-234-12.pdf",
+   "resolucion": "1 de diciembre de 2026",
+   "resumen": "creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones",
+   "desc": "RESOLUCIÓN de 1 de diciembre de 2026 (BOCYL núm 234, de 3 de diciembre) Convocatoria 2026DLDMD17 (creación de plazas en áreas con elevadas necesidades docentes y más afectadas por jubilaciones)"
+  },
   {
    "ref": "2026DLDMD15",
    "fecha": "2026-11",
@@ -112,5 +121,5 @@
    "desc": "RESOLUCIÓN de 11 de marzo de 2025 (BOCYL núm 54, de 19 de marzo) Convocatoria 2025DLDMD10 (transformación plazas profesor asociado y otras figuras no permanentes, creación de plazas en áreas con elevadas necesidades docentes y/o afectadas por jubilaciones y reducciones docentes)"
   }
  ],
- "generadoEn": "2026-11-30 16:43:08"
+ "generadoEn": "2026-12-07 16:46:00"
 }
