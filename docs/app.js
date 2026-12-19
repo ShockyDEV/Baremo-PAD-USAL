@@ -429,6 +429,12 @@ function renderSub(sub) {
     ctxNote = `<div class="context-note">${icon.info}<div>${RAMA_CONTEXT[state.ramaId]["3.2"]}</div></div>`;
   }
 
+  // Criterio 0.5 (ponderación por saturación): depende de los demás candidatos,
+  // así que se avisa, pero no entra en el cálculo.
+  const satNote = warn || capped.length
+    ? `<div class="context-note">${icon.info}<div><strong>Superar el máximo también cuenta.</strong> Si alguien pasa del tope, quien más puntos tenga se queda con el máximo y los demás bajan en proporción (criterio 0.5 del baremo). Aquí no se calcula porque depende del resto de candidatos.</div></div>`
+    : "";
+
   const openForm = state.openForm === sub.id;
 
   return `
@@ -445,6 +451,7 @@ function renderSub(sub) {
       ${warn ? `<span class="sub-warn">${icon.warn} Excede el máximo en ${fmt(excess)} pts</span>` : ""}
       ${capped.map(c => `<span class="sub-warn">${icon.warn} ${escapeHtml(c.label)}: tope ${fmt(c.max)} pts (exceso ${fmt(c.excess)})</span>`).join("")}
       ${cdWarn}
+      ${satNote}
       ${ctxNote}
       ${items.length === 0
         ? `<p class="empty-state">Sin méritos añadidos aún.</p>`
