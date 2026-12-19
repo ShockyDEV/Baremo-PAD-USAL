@@ -6,27 +6,41 @@
 const BAREMO = [
   { id: "I", title: "Formación académica e investigadora", max: 13, subs: [
     { id: "1.1", title: "Expediente académico", max: 6.5,
-      note: "Grado escala 1–4, másters, tesis, idiomas C1+",
+      note: "Topes para PAD por ítem: grado 4 (escala 1–4); máster 1; tesis 0,2; títulos adicionales 0,7; idiomas C1+ y otras titulaciones 0,6",
+      caps: {
+        grado: { label: "Expediente de grado", max: 4 },
+        master: { label: "Expediente de máster", max: 1 },
+        tesis: { label: "Calificación de la tesis", max: 0.2 },
+        adicionales: { label: "Grados, másteres o doctorados adicionales", max: 0.7 },
+        otras: { label: "Otras titulaciones oficiales", max: 0.6 },
+      },
       presets: [
-        { label: "Grado / Licenciatura (nota máxima, escala 1-4)", pts: 4 },
-        { label: "Un máster oficial + tesina (máximo)", pts: 1 },
-        { label: "Tesis Sobresaliente Cum Laude o Mención Internacional", pts: 0.2 },
-        { label: "Grado adicional", pts: 0.2 },
-        { label: "Máster oficial adicional", pts: 0.1 },
-        { label: "Doctorado adicional", pts: 0.2 },
-        { label: "Título propio >200 h", pts: 0.05 },
-        { label: "Certificación de idioma C1 o superior", pts: 0.15 },
+        { label: "Grado / Licenciatura (nota máxima, escala 1-4)", pts: 4, cap: "grado" },
+        { label: "Un máster oficial + tesina (máximo)", pts: 1, cap: "master" },
+        { label: "Tesis Sobresaliente Cum Laude o Mención Internacional", pts: 0.2, cap: "tesis" },
+        { label: "Grado adicional", pts: 0.2, cap: "adicionales" },
+        { label: "Máster oficial adicional", pts: 0.1, cap: "adicionales" },
+        { label: "Doctorado adicional", pts: 0.2, cap: "adicionales" },
+        { label: "Título propio >200 h", pts: 0.05, cap: "adicionales" },
+        { label: "Certificación de idioma C1 o superior", pts: 0.15, cap: "otras" },
       ] },
     { id: "1.2", title: "Contratos de investigación", max: 6.5,
-      note: "Predoc = art. 21 Ley de Ciencia · Postdoc = art. 22 y 23 · «Otros» = contratos o becas de proyectos",
+      note: "Predoc = art. 21 Ley de Ciencia · Postdoc = art. 22 y 23 · «Otros» = contratos o becas de proyectos. Topes para PAD por ítem: predoctorales 3; postdoctorales 3; otros 0,5",
+      caps: {
+        predoc: { label: "Contratos predoctorales", max: 3 },
+        postdoc: { label: "Contratos postdoctorales", max: 3 },
+        // Sumar varios de este tipo no puede pasar del máximo de un Juan de la Cierva.
+        postdocOtros: { label: "Otros contratos postdoctorales", max: 2, dentroDe: "postdoc" },
+        otros: { label: "Otros contratos de investigación", max: 0.5 },
+      },
       presets: [
-      { label: "Contrato predoctoral nacional (FPI/FPU)", pts: 0.75, unitLabel: "años de contrato", step: 0.5 },
-      { label: "Contrato predoctoral regional", pts: 0.675, unitLabel: "años de contrato", step: 0.5 },
-      { label: "Contrato predoctoral local/propio", pts: 0.6, unitLabel: "años de contrato", step: 0.5 },
-      { label: "Contrato Ramón y Cajal / Beatriz Galindo / Atrae", pts: 3, per: 2, unitLabel: "años de contrato", step: 0.5 },
-      { label: "Contrato Juan de la Cierva / Marie Curie", pts: 2, per: 2, unitLabel: "años de contrato", step: 0.5 },
-      { label: "Otro contrato postdoctoral (art. 22-23)", pts: 1, per: 2, unitLabel: "años de contrato", step: 0.5 },
-      { label: "Otro contrato de investigación (beca/contrato de proyecto)", pts: 0.1, unitLabel: "años a tiempo completo", step: 0.5 },
+      { label: "Contrato predoctoral nacional (FPI/FPU)", pts: 0.75, unitLabel: "años de contrato", step: 0.5, cap: "predoc" },
+      { label: "Contrato predoctoral regional", pts: 0.675, unitLabel: "años de contrato", step: 0.5, cap: "predoc" },
+      { label: "Contrato predoctoral local/propio", pts: 0.6, unitLabel: "años de contrato", step: 0.5, cap: "predoc" },
+      { label: "Contrato Ramón y Cajal / Beatriz Galindo / Atrae", pts: 3, per: 2, unitLabel: "años de contrato", step: 0.5, cap: "postdoc" },
+      { label: "Contrato Juan de la Cierva / Marie Curie", pts: 2, per: 2, unitLabel: "años de contrato", step: 0.5, cap: "postdoc" },
+      { label: "Otro contrato postdoctoral (art. 22-23)", pts: 1, per: 2, unitLabel: "años de contrato", step: 0.5, cap: "postdocOtros" },
+      { label: "Otro contrato de investigación (beca/contrato de proyecto)", pts: 0.1, unitLabel: "años a tiempo completo", step: 0.5, cap: "otros" },
     ] },
   ] },
   { id: "II", title: "Docencia", max: 11, subs: [
@@ -35,10 +49,17 @@ const BAREMO = [
       { label: "Docencia en centro público", pts: 1, per: 180, unitLabel: "horas impartidas" },
       { label: "Docencia en centro privado/adscrito", pts: 0.5, per: 180, unitLabel: "horas impartidas" },
     ] },
-    { id: "2.2", title: "Formación a lo largo de la vida / REA", max: 1.5, presets: [
-      { label: "Curso docente impartido", pts: 0.1, per: 10, unitLabel: "horas impartidas" },
-      { label: "Recurso educativo abierto (REA)", pts: 0.1, unitLabel: "REA creados" },
-      { label: "Títulos propios / MOOC", pts: 0.1, per: 100, unitLabel: "horas" },
+    { id: "2.2", title: "Formación a lo largo de la vida / REA", max: 1.5,
+      note: "Topes para PAD por ítem: cursos docentes impartidos 0,8; recursos educativos abiertos 0,3; títulos no oficiales 0,4",
+      caps: {
+        impartidos: { label: "Cursos docentes impartidos", max: 0.8 },
+        rea: { label: "Recursos educativos abiertos", max: 0.3 },
+        propios: { label: "Docencia en títulos no oficiales", max: 0.4 },
+      },
+      presets: [
+      { label: "Curso docente impartido", pts: 0.1, per: 10, unitLabel: "horas impartidas", cap: "impartidos" },
+      { label: "Recurso educativo abierto (REA)", pts: 0.1, unitLabel: "REA creados", cap: "rea" },
+      { label: "Títulos propios / MOOC", pts: 0.1, per: 100, unitLabel: "horas", cap: "propios" },
     ] },
     { id: "2.3", title: "Calidad de la actividad docente", max: 1, presets: [
       { label: "Evaluación Docentia «Excelente»", pts: 1 },
@@ -66,7 +87,7 @@ const BAREMO = [
     { id: "2.5", title: "Tutorización docente", max: 1,
       note: "TFG/TFM: 0,1 pts por cada 10 dirigidos, prorrateado · máx. 10 por año", presets: [
       { label: "TFG o TFM dirigidos", pts: 0.1, per: 10, unitLabel: "TFG/TFM dirigidos" },
-      { label: "Tutorización de investigador predoctoral", pts: 0.1, unitLabel: "investigadores" },
+      { label: "Tutorización de investigador predoctoral", pts: 0.2, unitLabel: "investigadores" },
       { label: "Tutorización de alumno con beca de colaboración", pts: 0.05, unitLabel: "alumnos" },
       { label: "Coordinación de prácticas externas", pts: 0.1, unitLabel: "cursos" },
       { label: "Tutor académico de prácticas", pts: 0.02, unitLabel: "cursos" },
@@ -82,11 +103,13 @@ const BAREMO = [
     ] },
     { id: "3.2", title: "Publicaciones científicas", max: 6,
       note: "Suma máxima C+D = 2 pts. La clasificación A/B/C/D la determina la comisión de cada plaza.",
+      // C+D es un límite de suma, no un ítem: no entra en la regla de saturación.
+      caps: { cd: { label: "Categorías C y D", max: 2, match: /Categoría [CD]\b/, saturacion: false } },
       presets: [
         { label: "Publicación Categoría A", pts: 0.6 },
         { label: "Publicación Categoría B", pts: 0.3 },
-        { label: "Publicación Categoría C", pts: 0.15 },
-        { label: "Publicación Categoría D", pts: 0.075 },
+        { label: "Publicación Categoría C", pts: 0.15, cap: "cd" },
+        { label: "Publicación Categoría D", pts: 0.075, cap: "cd" },
       ] },
     { id: "3.3", title: "Congresos, divulgación y transferencia", max: 1.25, presets: [
       { label: "Conferencia invitada en congreso internacional", pts: 0.2 },
@@ -112,8 +135,9 @@ const BAREMO = [
       { label: "IP proyecto regional", pts: 0.1, per: 3, unitLabel: "años como IP", step: 0.5 },
       { label: "Dirección proyecto innovación docente", pts: 0.1, unitLabel: "proyectos" },
     ] },
-    { id: "4.2", title: "Dirección de tesis doctorales", max: 0.2,
-      presets: [ { label: "Tesis doctoral dirigida (finalizada)", pts: 0.1, unitLabel: "tesis dirigidas" } ] },
+    { id: "4.2", title: "Dirección de tesis doctorales", max: 0.1,
+      note: "0,2 pts por tesis, a repartir si hay codirección; el máximo en PAD es 0,1",
+      presets: [ { label: "Tesis doctoral dirigida (finalizada)", pts: 0.2, unitLabel: "tesis dirigidas" } ] },
     { id: "4.3", title: "Cargos de dirección y gestión", max: 0.1, presets: [
       { label: "Vicerrector / Decano / Director Dpto.", pts: 0.2, unitLabel: "años en el cargo", step: 0.5 },
       { label: "Secretario / Vicedecano / Coord. Grado o Máster", pts: 0.1, unitLabel: "años en el cargo", step: 0.5 },
@@ -291,17 +315,30 @@ function findDepartmentForArea(ramaId, areaId) {
 }
 
 /* -------------------- Calculation -------------------- */
+/* Si cambia la puntuación oficial de una plantilla, los méritos ya guardados se
+   recalculan. Los que tienen puntos escritos a mano no llevan `unit` y no se tocan. */
+function actualizarPuntos(items) {
+  for (const sub of BAREMO.flatMap(s => s.subs)) {
+    for (const it of (items && items[sub.id]) || []) {
+      const p = it.unit != null && sub.presets.find(p => p.label === it.label);
+      if (!p || +it.unit === p.pts) continue;
+      it.unit = p.pts;
+      it.pts = Math.round(((it.qty != null ? +it.qty : 1) / (it.per || 1)) * p.pts * 1000) / 1000;
+    }
+  }
+}
 function subTotalRaw(subId) {
   const arr = state.items[subId] || [];
   return arr.reduce((a, b) => a + (+b.pts || 0), 0);
 }
-/* Tope de cada ítem dentro del subapartado (2.4 en PAD). Los méritos guardados antes
-   de que existiera `cap` se reconocen por el título de su plantilla. */
+/* Tope de cada ítem dentro del subapartado. Los méritos guardados antes de que
+   existiera `cap` se reconocen por el título de su plantilla. */
 function itemCap(sub, it) {
   if (!sub.caps) return null;
   if (it.cap && sub.caps[it.cap]) return it.cap;
   const p = sub.presets.find(p => p.label === it.label);
-  return p && p.cap ? p.cap : null;
+  if (p && p.cap) return p.cap;
+  return Object.keys(sub.caps).find(c => sub.caps[c].match && sub.caps[c].match.test(it.label)) || null;
 }
 function subTotal(sub) {
   const raw = subTotalRaw(sub.id);
@@ -315,11 +352,19 @@ function subTotal(sub) {
       if (c) sums[c] = (sums[c] || 0) + (+it.pts || 0);
       else counted += +it.pts || 0;
     }
-    for (const [c, sum] of Object.entries(sums)) {
-      const { label, max } = sub.caps[c];
-      counted += Math.min(sum, max);
-      if (sum > max + 0.0001) capped.push({ label, max, excess: sum - max });
+    const aplicar = (c, sum) => {
+      const { label, max, saturacion } = sub.caps[c];
+      if (sum > max + 0.0001) capped.push({ label, max, excess: sum - max, saturacion });
+      return Math.min(sum, max);
+    };
+    // Primero los topes que van dentro de otro; después, el resto.
+    for (const c of Object.keys(sums)) {
+      const grupo = sub.caps[c].dentroDe;
+      if (!grupo) continue;
+      sums[grupo] = (sums[grupo] || 0) + aplicar(c, sums[c]);
+      delete sums[c];
     }
+    for (const [c, sum] of Object.entries(sums)) counted += aplicar(c, sum);
   }
   const effective = Math.min(counted, sub.max);
   return { raw, effective, max: sub.max, warn: counted > sub.max + 0.0001, excess: counted - sub.max, capped };
@@ -330,13 +375,6 @@ function grandTotal() {
   for (const sec of BAREMO) {
     let secTotal = 0;
     for (const sub of sec.subs) { secTotal += subTotal(sub).effective; }
-    if (sec.id === "III") {
-      const items = state.items["3.2"] || [];
-      const cdSum = items
-        .filter(it => it.label.includes("Categoría C") || it.label.includes("Categoría D"))
-        .reduce((a, b) => a + (+b.pts || 0), 0);
-      if (cdSum > 2) { secTotal -= (cdSum - 2); if (secTotal < 0) secTotal = 0; }
-    }
     bySection[sec.id] = secTotal;
     total += secTotal;
   }
@@ -415,14 +453,6 @@ function renderSub(sub) {
   const { effective, warn, excess, capped } = subTotal(sub);
   const pct = Math.min(100, (effective / sub.max) * 100);
 
-  let cdWarn = "";
-  if (sub.id === "3.2") {
-    const cdSum = items
-      .filter(it => it.label.includes("Categoría C") || it.label.includes("Categoría D"))
-      .reduce((a, b) => a + (+b.pts || 0), 0);
-    if (cdSum > 2) cdWarn = `<span class="sub-warn">${icon.warn} C+D supera 2,00 pts (exceso ${fmt(cdSum - 2)})</span>`;
-  }
-
   // context note only for 3.2 and if rama selected
   let ctxNote = "";
   if (sub.id === "3.2" && state.ramaId && RAMA_CONTEXT[state.ramaId] && RAMA_CONTEXT[state.ramaId]["3.2"]) {
@@ -431,7 +461,7 @@ function renderSub(sub) {
 
   // Criterio 0.5 (ponderación por saturación): depende de los demás candidatos,
   // así que se avisa, pero no entra en el cálculo.
-  const satNote = warn || capped.length
+  const satNote = warn || capped.some(c => c.saturacion !== false)
     ? `<div class="context-note">${icon.info}<div><strong>Superar el máximo también cuenta.</strong> Si alguien pasa del tope, quien más puntos tenga se queda con el máximo y los demás bajan en proporción (criterio 0.5 del baremo). Aquí no se calcula porque depende del resto de candidatos.</div></div>`
     : "";
 
@@ -450,7 +480,6 @@ function renderSub(sub) {
       <div class="sub-progress"><span style="width:${pct}%"></span></div>
       ${warn ? `<span class="sub-warn">${icon.warn} Excede el máximo en ${fmt(excess)} pts</span>` : ""}
       ${capped.map(c => `<span class="sub-warn">${icon.warn} ${escapeHtml(c.label)}: tope ${fmt(c.max)} pts (exceso ${fmt(c.excess)})</span>`).join("")}
-      ${cdWarn}
       ${satNote}
       ${ctxNote}
       ${items.length === 0
@@ -581,6 +610,7 @@ function wireSubs() {
         qtyRow.hidden = false;
         qtyLbl.textContent = active.unitLabel || "Cantidad";
         qtyInput.step = active.step || 1;
+        qtyInput.min = active.step || 1;
         qtyInput.value = active.per || 1;
         syncQty();
         qtyInput.focus(); qtyInput.select();
@@ -1212,6 +1242,7 @@ function wireGlobal() {
       if (!data || typeof data !== "object") throw new Error();
       state = Object.assign({ ramaId: null, areaId: null, items: {}, collapsed: {}, openForm: null }, data);
       state.openForm = null;
+      actualizarPuntos(state.items);
       saveState(); renderAll();
       toast("Datos importados correctamente");
     } catch { toast("No se pudo importar el archivo.", { error: true }); }
@@ -1295,6 +1326,7 @@ async function boot() {
     const shared = decodeStateFromShare(location.hash.slice(3));
     if (shared) {
       state = Object.assign({ ramaId: null, areaId: null, items: {}, collapsed: {}, openForm: null }, shared);
+      actualizarPuntos(state.items);
       state.collapsed = { I: false, II: true, III: true, IV: true, V: true, VI: true };
       sharedLoaded = true;
       toast("Baremo cargado desde enlace compartido");
@@ -1309,6 +1341,7 @@ async function boot() {
     if (saved && typeof saved === "object") {
       state = Object.assign(state, saved);
       state.openForm = null;
+      actualizarPuntos(state.items);
     } else {
       state.collapsed = { I: false, II: true, III: true, IV: true, V: true, VI: true };
     }
