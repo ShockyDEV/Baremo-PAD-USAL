@@ -1,7 +1,7 @@
 {
  "_meta": {
   "fuente": "USAL · áreas oficiales por departamento + BOCYL (DB#### y fechas)",
-  "actualizado": "2026-12-14 22:08:02",
+  "actualizado": "2026-12-21 12:47:04",
   "areas_total": 179,
   "departamentos_total": 61,
   "departamentos_con_plaza_abierta": 61,
@@ -1822,5 +1822,5 @@
    ]
   }
  ],
- "generadoEn": "2026-12-14 22:08:02"
+ "generadoEn": "2026-12-21 12:47:04"
 }
